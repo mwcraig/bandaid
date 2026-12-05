@@ -23,8 +23,7 @@ them, and nothing in the output will tell you.
     camera gain setting. Choose the setting and exposure observers should use,
     measure `egain` at that setting (the gain in e-/ADU changes with it), and
     tell observers to use it. Find the header keyword that records the gain
-    setting: the profile states the setting as `gain_setting`, and a frame
-    taken at any other setting stops the run.
+    setting.
 - **How faint to go.** At that gain and exposure, estimate the faintest Gaia G
     magnitude at which photometry is still useful. bandaid measures stars down to
     the profile's `photometry_faint_mag_limit` (15.0 for the Seestar50).
@@ -142,12 +141,8 @@ A required key that is missing or null on the first frame the batch is prepared
 from stops the run at once with a `FrameMetadataError` that lists the keys.
 
 `gain_setting` is the camera gain setting `egain` and
-`photometry_faint_mag_limit` were measured at, and the `header_map` entry
-`gain_setting` names the header keyword that records it (`"@GAIN"` on the
-Seestar). A frame whose setting differs, or whose header lacks the keyword,
-stops the run with a `GainSettingError` naming the frame and both settings. For
-a camera with no adjustable gain, set `"gain_setting": null` and leave it out of
-the `header_map`.
+`photometry_faint_mag_limit` were measured at; see
+[Gain setting](../reference/instrument_profiles.md#gain-setting).
 
 `max_plane_rms_pix` is the largest rms, in pixels, of the plane that places the
 faint stars on each frame (see
