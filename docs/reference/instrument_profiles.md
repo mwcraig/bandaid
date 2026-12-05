@@ -10,8 +10,9 @@ profile for a new telescope, see [Add a telescope](../howto/add_a_telescope.md).
 
 `InstrumentProfile.to_file(path)` and `InstrumentProfile.from_file(path)` read and
 write this format; `bandaid instrument show NAME` prints it. Omitted keys take the
-defaults in [Configuration](configuration.md), except `photometry_faint_mag_limit`
-and `max_plane_rms_pix`, which every profile must state.
+defaults in [Configuration](configuration.md), except `photometry_faint_mag_limit`,
+`max_plane_rms_pix` and `gain_setting`, which every profile must state
+(`gain_setting` may be `null`).
 
 Every key other than `header_match`, `header_map` and `star_flaggers` (below) is a Tier 2 field of
 [Configuration](configuration.md). Choose `header_frame` and `header_equinox` as described in
@@ -56,6 +57,24 @@ that:
 
 The bundled `Seestar50` profile keeps the defaults.
 
+## Gain setting
+
+`egain` and `photometry_faint_mag_limit` hold at one camera gain setting, which
+the profile states as `gain_setting`. The `header_map` entry `gain_setting`
+reads the frame's setting from its header (the bundled `Seestar50` profile has
+`"gain_setting": 80` and maps `"@GAIN"`). Every frame is checked: one whose
+setting differs, or whose header lacks the keyword, stops the run with
+`GainSettingError`, for example
+
+```text
+night/frame_042.fit: taken at gain setting 100, but the Seestar50 profile is for gain setting 80
+```
+
+The frame is not skipped, with or without `--fail-fast`; star lists already
+written for earlier frames stay. `null` means the camera has no adjustable gain,
+and nothing is checked. The exposure is not checked: a different exposure
+changes the depth, not the uncertainties.
+
 ## `header_map` directives
 
 Keys are lower-case metadata names; `metadata_from_header` resolves each against
@@ -79,6 +98,7 @@ pipeline requires these keys:
 | `pixscale`, `fov_rad`                          | Plate scale (arcsec/pixel) and field radius (degrees).                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `ra`, `dec`                                    | Header pointing, for alignment and the pointing check.                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `bayerpat`, `roworder`, `xbayroff`, `ybayroff` | Debayering.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `gain_setting`                                 | The frame's camera gain setting, compared with the profile's `gain_setting` (see [Gain setting](#gain-setting)). Required unless the profile's `gain_setting` is `null`.                                                                                                                                                                                                                                                                                                                                    |
 
 Keys the output schema requires, so every profile (or `--user-metadata`) must
 supply them: `obs_time`, `site_lat`, `site_lon`, `site_elev`, `observer`,

@@ -200,6 +200,8 @@ preparation failed and the run stops. `InstrumentDetectionError` is a
 `FrameMetadataError` and so a `FrameError`; `prepare_batch` raises it wrapped in
 `BatchPrepError`. `GaiaQueryError` is neither: the catalog query raises it when
 every Gaia server has failed, and `prepare_batch` wraps it in `BatchPrepError`.
+`GainSettingError` is not a `FrameError` either: a frame taken at a gain setting other than
+the profile's stops the run.
 Causes and fixes are in [Troubleshooting](../howto/troubleshooting.md).
 
 ::: bandaid.BandaidError
@@ -233,5 +235,7 @@ Causes and fixes are in [Troubleshooting](../howto/troubleshooting.md).
 ::: bandaid.BatchPrepError
 
 ::: bandaid.CatalogTruncationError
+
+::: bandaid.GainSettingError
 
 ::: bandaid.GaiaQueryError

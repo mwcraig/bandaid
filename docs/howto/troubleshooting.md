@@ -109,6 +109,10 @@ passed-over frames still appear in the manifest as `skipped:` rows. Causes:
     `source_selection.gaia_row_limit` or lower the limit with
     `--photometry-faint-mag-limit`.
 
+A `GainSettingError` also stops the run, at the first frame taken at a gain
+setting other than the profile's `gain_setting`. Take the night at the
+profile's setting ([gain setting](../reference/instrument_profiles.md#gain-setting)).
+
 With `--fail-fast` an unexpected error is re-raised instead of logged and skipped;
 the `FrameError` cases above are skipped either way.
 
