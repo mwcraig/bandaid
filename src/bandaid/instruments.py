@@ -299,8 +299,7 @@ def register_instrument(profile, *, replace=False):
       inherited (rather than silently emptied), so the "retune one knob"
       shape -- e.g. ``InstrumentProfile(name='Seestar50', thresh=9.9,
       photometry_faint_mag_limit=15.0, max_plane_rms_pix=1.0, gain_setting=80)``
-      -- keeps that
-      name auto-detectable. An explicitly supplied
+      -- keeps that name auto-detectable. An explicitly supplied
       ``header_match``, including ``()``, is honoured as given.
       ``star_flaggers`` is inherited the same way, so the replacement keeps
       running the replaced profile's instrument flags unless it sets

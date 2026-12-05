@@ -2402,8 +2402,8 @@ def process_frame(
     Raises
     ------
     GainSettingError
-        If the frame was taken at a gain setting other than the profile's,
-        whatever ``fail_fast`` says.
+        If the frame's gain setting is not the profile's, even when
+        ``fail_fast`` is False.
     Exception
         Any unexpected (non-`FrameError`) error raised while processing the
         frame, when ``fail_fast`` is True (the default).

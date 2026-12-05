@@ -169,7 +169,7 @@ def test_process_batch_prep_error_is_a_clean_cli_message(
     """A fatal error from ``photometer_frames`` reads as a clean error."""
     mocker.patch(
         "bandaid.cli.photometer_frames",
-        side_effect=error("no bundled/registered instrument matched"),
+        side_effect=error("the run stopped"),
     )
     frame = tmp_path / "a.fit"
     frame.write_bytes(b"")
@@ -178,7 +178,7 @@ def test_process_batch_prep_error_is_a_clean_cli_message(
 
     assert result.exit_code == 1
     assert "Traceback" not in result.output
-    assert "no bundled/registered instrument matched" in result.output
+    assert "the run stopped" in result.output
 
 
 def test_process_first_frame_metadata_error_is_a_clean_cli_message(

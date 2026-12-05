@@ -222,12 +222,7 @@ class GainSettingError(BandaidError):
     """
     A frame was taken at a gain setting other than its profile's; the run stops.
 
-    Notes
-    -----
-    The profile's ``egain`` and ``photometry_faint_mag_limit`` hold at its
-    ``gain_setting`` only, so a frame at another setting would get wrong
-    uncertainties. Not a `FrameError`: the frame is not skipped, whatever
-    ``fail_fast`` says.
+    Not a `FrameError`: the frame is not skipped.
     """
 
 

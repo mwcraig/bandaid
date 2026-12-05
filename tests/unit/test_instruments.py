@@ -42,7 +42,6 @@ EXPECTED_SEESTAR_PIXSCALE = 2.376
 EXPECTED_SOLVE_POOL_SCALE = 0.9
 EXPECTED_SEESTAR_FAINT_MAG_LIMIT = 15.0
 EXPECTED_SEESTAR_MAX_PLANE_RMS_PIX = 1.0
-EXPECTED_SEESTAR_GAIN_SETTING = 80
 
 
 class TestHeaderMatchRule:
@@ -104,15 +103,11 @@ class TestLoadInstrument:
         assert profile.cone_radius_margin == default.cone_radius_margin
 
     def test_seestar_states_faint_limit_and_plane_rms(self):
-        """The bundled Seestar50 states its faint limit and plane-rms limit."""
+        """The bundled Seestar50 states its faint limit, plane-rms limit and gain."""
         profile = load_instrument("Seestar50")
         assert profile.photometry_faint_mag_limit == EXPECTED_SEESTAR_FAINT_MAG_LIMIT
         assert profile.max_plane_rms_pix == EXPECTED_SEESTAR_MAX_PLANE_RMS_PIX
-
-    def test_seestar_states_its_gain_setting(self):
-        """The bundled Seestar50 is for gain setting 80, read from ``GAIN``."""
-        profile = load_instrument("Seestar50")
-        assert profile.gain_setting == EXPECTED_SEESTAR_GAIN_SETTING
+        assert profile.gain_setting == 80  # noqa: PLR2004
         assert profile.header_map["gain_setting"] == "@GAIN"
 
     def test_cone_radius_margin_default(self):
