@@ -42,6 +42,7 @@ from bandaid.exceptions import (
     FrameError,
     FrameMetadataError,
     GaiaQueryError,
+    GainSettingError,
     InstrumentDetectionError,
     NoUsableStarsError,
     PSFFitError,
@@ -2276,6 +2277,19 @@ class TestCheckFrameConsistency:
         resolve = mocker.spy(scripts, "metadata_from_header")
         scripts.check_frame_consistency("ok.fits", _consistency_header(), prep)
         assert resolve.call_args.kwargs["time_zone"] == "America/Chicago"
+
+    def test_gain_setting_mismatch_stops_the_run(self):
+        """A frame at another gain setting raises, naming the frame and both gains."""
+        header = _consistency_header(GAIN=100)
+        with pytest.raises(GainSettingError, match="bad.fits.*100.*80"):
+            scripts.check_frame_consistency("bad.fits", header, self._prep())
+
+    def test_null_gain_setting_is_not_checked(self):
+        """A profile whose camera has no adjustable gain accepts any frame."""
+        prep = self._prep(
+            config=PhotometryConfig(instrument=make_profile(gain_setting=None))
+        )
+        scripts.check_frame_consistency("ok.fits", _consistency_header(GAIN=100), prep)
 
     def test_shape_mismatch_raises_frameerror(self):
         """A different image shape is rejected."""

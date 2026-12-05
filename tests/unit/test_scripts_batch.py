@@ -20,6 +20,7 @@ from bandaid.exceptions import (
     CentroidPlaneError,
     FrameError,
     FrameMetadataError,
+    GainSettingError,
     NoUsableStarsError,
     StarListValidationError,
     TooFewStarsError,
@@ -1525,6 +1526,17 @@ class TestProcessFrame:
         assert type(result.pointing_offset) is float
         assert result.pointing_offset == offset
         assert result.qa["pointing_offset_deg"] == offset
+
+    def test_gain_setting_error_stops_the_run_without_fail_fast(self, mocker):
+        """A gain setting mismatch propagates even when other errors are reported."""
+        mocker.patch(
+            "bandaid.scripts.check_frame_consistency",
+            side_effect=GainSettingError("a.fits: wrong gain"),
+        )
+        with pytest.raises(GainSettingError):
+            process_frame(
+                "a.fits", _dummy_prep(), user_specific_metadata={}, fail_fast=False
+            )
 
     def test_qa_manifest_columns_are_the_schema(self):
         """The manifest columns are fixed; a change here bumps ``schema_version``."""

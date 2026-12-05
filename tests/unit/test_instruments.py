@@ -108,6 +108,12 @@ class TestLoadInstrument:
         assert profile.photometry_faint_mag_limit == EXPECTED_SEESTAR_FAINT_MAG_LIMIT
         assert profile.max_plane_rms_pix == EXPECTED_SEESTAR_MAX_PLANE_RMS_PIX
 
+    def test_seestar_states_its_gain_setting(self):
+        """The bundled Seestar50 is for gain setting 80, read from ``GAIN``."""
+        profile = load_instrument("Seestar50")
+        assert profile.gain_setting == 80
+        assert profile.header_map["gain_setting"] == "@GAIN"
+
     def test_cone_radius_margin_default(self):
         """The cone margin defaults to 0.4 deg, so small pointing jitter is covered."""
         assert make_profile().cone_radius_margin == EXPECTED_CONE_MARGIN

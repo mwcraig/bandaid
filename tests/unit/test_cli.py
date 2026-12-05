@@ -22,7 +22,7 @@ from click.testing import CliRunner
 
 from bandaid import cli
 from bandaid.config import InstrumentProfile, PhotometryConfig, SourceSelectionConfig
-from bandaid.exceptions import BatchPrepError, FrameMetadataError
+from bandaid.exceptions import BatchPrepError, FrameMetadataError, GainSettingError
 from bandaid.instruments import _REGISTERED, register_instrument
 from bandaid.writers import write_starlist_set
 
@@ -162,11 +162,14 @@ def test_process_config_file_null_instrument_defers_to_auto_detect(
     assert config.instrument is None
 
 
-def test_process_batch_prep_error_is_a_clean_cli_message(runner, mocker, tmp_path):
-    """A fatal ``BatchPrepError`` from ``photometer_frames`` reads as a clean error."""
+@pytest.mark.parametrize("error", [BatchPrepError, GainSettingError])
+def test_process_batch_prep_error_is_a_clean_cli_message(
+    runner, mocker, tmp_path, error
+):
+    """A fatal error from ``photometer_frames`` reads as a clean error."""
     mocker.patch(
         "bandaid.cli.photometer_frames",
-        side_effect=BatchPrepError("no bundled/registered instrument matched"),
+        side_effect=error("no bundled/registered instrument matched"),
     )
     frame = tmp_path / "a.fit"
     frame.write_bytes(b"")

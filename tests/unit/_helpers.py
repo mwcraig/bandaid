@@ -209,6 +209,7 @@ def _seestar_header(*, with_stackcnt=True):
     header["INSTRUME"] = "Seestar S50"
     header["PROGRAM"] = "SeestarApp"
     header["BAYERPAT"] = "RGGB"
+    header["GAIN"] = 80
     header["DEC"] = 20.0
     header["RA"] = 10.0
     header["OBJECT"] = "WASP-12"
@@ -342,6 +343,7 @@ def _consistency_header(**overrides: object) -> dict:
         "RA": 10.0,
         "DEC": 0.0,
         "CREATOR": "ZWO Seestar S50",
+        "GAIN": 80,
         # Needed per frame by an fk5/"date" profile (the bundled Seestar50).
         "DATE-OBS": "2026-04-28T03:03:43",
     }
