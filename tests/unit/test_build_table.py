@@ -326,7 +326,7 @@ class TestBuildPhotometryTable:
         # in _make_image_data still carries a (different) DATE-OBS, which must
         # not be consulted.
         custom_map = {"obs_time": "@DATE-LOC", "egain": 1.0, "airmass": 1.5}
-        profile = make_profile(name="Renamed", header_map=custom_map)
+        profile = make_profile(name="Renamed", header_map=custom_map, gain_setting=None)
         header = fits.Header()
         header["NAXIS1"] = 50
         header["NAXIS2"] = 50

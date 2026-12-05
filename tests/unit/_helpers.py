@@ -39,13 +39,14 @@ def make_profile(**fields: object) -> InstrumentProfile:
     """
     Build an `InstrumentProfile` from ``fields``.
 
-    The two fields without a default take the bundled Seestar50 profile's
+    The three fields without a default take the bundled Seestar50 profile's
     values unless given; every other field not given takes its class default.
     """
     seestar = load_instrument("Seestar50")
     required = {
         "photometry_faint_mag_limit": seestar.photometry_faint_mag_limit,
         "max_plane_rms_pix": seestar.max_plane_rms_pix,
+        "gain_setting": seestar.gain_setting,
     }
     return InstrumentProfile(**{**required, **fields})
 
@@ -209,6 +210,7 @@ def _seestar_header(*, with_stackcnt=True):
     header["INSTRUME"] = "Seestar S50"
     header["PROGRAM"] = "SeestarApp"
     header["BAYERPAT"] = "RGGB"
+    header["GAIN"] = 80
     header["DEC"] = 20.0
     header["RA"] = 10.0
     header["OBJECT"] = "WASP-12"
@@ -342,6 +344,7 @@ def _consistency_header(**overrides: object) -> dict:
         "RA": 10.0,
         "DEC": 0.0,
         "CREATOR": "ZWO Seestar S50",
+        "GAIN": 80,
         # Needed per frame by an fk5/"date" profile (the bundled Seestar50).
         "DATE-OBS": "2026-04-28T03:03:43",
     }

@@ -56,6 +56,7 @@ from .exceptions import (
     FrameError,
     FrameMetadataError,
     GaiaQueryError,
+    GainSettingError,
     InstrumentDetectionError,
     NoUsableStarsError,
     PSFFitError,

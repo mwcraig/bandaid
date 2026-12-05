@@ -22,7 +22,8 @@ them, and nothing in the output will tell you.
 - **One gain setting and exposure.** A profile describes the telescope at one
     camera gain setting. Choose the setting and exposure observers should use,
     measure `egain` at that setting (the gain in e-/ADU changes with it), and
-    tell observers to use it.
+    tell observers to use it. Find the header keyword that records the gain
+    setting.
 - **How faint to go.** At that gain and exposure, estimate the faintest Gaia G
     magnitude at which photometry is still useful. bandaid measures stars down to
     the profile's `photometry_faint_mag_limit` (15.0 for the Seestar50).
@@ -84,11 +85,13 @@ A minimal profile for a telescope whose header is already ICRS:
     "name": "MyScope",
     "photometry_faint_mag_limit": 15.0,
     "max_plane_rms_pix": 1.0,
+    "gain_setting": 100,
     "wcs_scale_tolerance": 0.05,
     "header_match": [{"keyword": "INSTRUME", "pattern": "MyScope Model 1"}],
     "header_map": {
         "obs_time": "@DATE-OBS",
         "exposure": "@EXPTIME",
+        "gain_setting": "@GAIN",
         "block_filter": "@FILTER",
         "tel_manufac": "MyScope Inc",
         "tel_model": "@INSTRUME",
@@ -111,8 +114,8 @@ A minimal profile for a telescope whose header is already ICRS:
 }
 ```
 
-Replace `photometry_faint_mag_limit`, `max_plane_rms_pix`, `pixscale`,
-`fov_rad` and `egain` with your measured values, and the keyword names with the
+Replace `photometry_faint_mag_limit`, `max_plane_rms_pix`, `gain_setting`,
+`pixscale`, `fov_rad` and `egain` with your measured values, and the keyword names with the
 ones your headers use. The `header_map` directives and
 `header_match` are in the [reference](../reference/instrument_profiles.md).
 Omitted keys take their defaults, so leave the detection and PSF knobs out until
@@ -136,6 +139,10 @@ that carries it can map it instead.
 
 A required key that is missing or null on the first frame the batch is prepared
 from stops the run at once with a `FrameMetadataError` that lists the keys.
+
+`gain_setting` is the camera gain setting `egain` and
+`photometry_faint_mag_limit` were measured at; see
+[Gain setting](../reference/instrument_profiles.md#gain-setting).
 
 `max_plane_rms_pix` is the largest rms, in pixels, of the plane that places the
 faint stars on each frame (see
@@ -210,6 +217,7 @@ profile = InstrumentProfile(
     name="MyScope",
     photometry_faint_mag_limit=15.0,
     max_plane_rms_pix=1.0,
+    gain_setting=100,
     star_flaggers=("my_scope_cores",),
 )
 ```

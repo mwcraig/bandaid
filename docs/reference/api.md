@@ -234,4 +234,6 @@ Causes and fixes are in [Troubleshooting](../howto/troubleshooting.md).
 
 ::: bandaid.CatalogTruncationError
 
+::: bandaid.GainSettingError
+
 ::: bandaid.GaiaQueryError

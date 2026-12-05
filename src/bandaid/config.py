@@ -328,8 +328,9 @@ class InstrumentProfile(BaseModel, frozen=True):
     """
     A named telescope: detection/FWHM/PSF settings plus its FITS-header dialect.
 
-    ``photometry_faint_mag_limit`` and ``max_plane_rms_pix`` have no default and
-    must be given. The other defaults are the Seestar50 values, except for
+    ``photometry_faint_mag_limit``, ``max_plane_rms_pix`` and ``gain_setting``
+    have no default and must be given. The other defaults are the Seestar50
+    values, except for
     ``header_frame``, ``header_equinox``, ``header_match`` and
     ``star_flaggers``, which default to an ICRS header, no detection rule and
     no flaggers, and the WCS tolerances, which default to looser windows; the
@@ -356,6 +357,10 @@ class InstrumentProfile(BaseModel, frozen=True):
         Largest post-clip rms, in pixels, of a frame's position offset plane fit
         to its own stars (see `~bandaid.config.CentroidConfig`). A frame above
         it is skipped rather than photometered. Must be positive and finite.
+    gain_setting : int or None
+        The camera gain setting the profile was measured at. A frame whose
+        ``header_map`` ``gain_setting`` differs stops the run. ``None`` means
+        the camera has no adjustable gain, and nothing is checked.
     thresh : float
         Source-detection threshold in units of the background sigma.
     detection_opening : int
@@ -477,6 +482,7 @@ class InstrumentProfile(BaseModel, frozen=True):
     # Finiteness matters: a nan limit yields an all-False target mask.
     photometry_faint_mag_limit: Annotated[float, Field(allow_inf_nan=False)]
     max_plane_rms_pix: Annotated[float, Field(gt=0, allow_inf_nan=False)]
+    gain_setting: int | None
     thresh: Annotated[float, Field(gt=0)] = 0.5
     detection_opening: Annotated[int, Field(ge=1)] = 5
     fwhm_cutout_half: Annotated[int, Field(ge=1)] = 25
@@ -621,6 +627,30 @@ class InstrumentProfile(BaseModel, frozen=True):
             '"J2000", "B1950" or "J2025.5"'
         )
         raise ValueError(msg)
+
+    @model_validator(mode="after")
+    def _check_gain_setting_is_mapped(self):
+        """
+        Require a ``header_map`` entry for a non-null ``gain_setting``.
+
+        Returns
+        -------
+        InstrumentProfile
+            The validated profile.
+
+        Raises
+        ------
+        ValueError
+            If ``gain_setting`` is not None and ``header_map`` has no
+            ``gain_setting`` key.
+        """
+        if self.gain_setting is not None and "gain_setting" not in self.header_map:
+            msg = (
+                f"gain_setting is {self.gain_setting}, so header_map must map "
+                'gain_setting to the header keyword that carries it ("@KEY")'
+            )
+            raise ValueError(msg)
+        return self
 
     @model_validator(mode="after")
     def _check_icrs_has_no_equinox(self):

@@ -36,7 +36,7 @@ from pydantic import ValidationError
 
 from .ballet import download_weights
 from .config import InstrumentProfile, PhotometryConfig, SourceSelectionConfig
-from .exceptions import BatchPrepError, FrameError
+from .exceptions import BatchPrepError, FrameError, GainSettingError
 from .instruments import available_instruments, load_instrument
 from .logging_setup import configure_logging
 from .scripts import QA_MANIFEST_FILENAME, photometer_frames
@@ -646,7 +646,13 @@ def process(
             forced_targets=forced_targets,
             photometry_faint_mag_limit=photometry_faint_mag_limit,
         )
-    except (ValueError, FileNotFoundError, BatchPrepError, FrameError) as exc:
+    except (
+        ValueError,
+        FileNotFoundError,
+        BatchPrepError,
+        FrameError,
+        GainSettingError,
+    ) as exc:
         raise click.ClickException(str(exc)) from exc
 
     click.echo(f"Processed {len(results)} of {len(frames)} frames into {output_dir}")

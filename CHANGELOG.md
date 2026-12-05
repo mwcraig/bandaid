@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Breaking: instrument profiles state the camera gain setting they were
+    measured at, as `gain_setting`; a frame taken at another setting stops the
+    run with `GainSettingError`. Custom profiles must add the key (`null` for a
+    camera without an adjustable gain).
 - Instrument profiles can say what the header time marks: `obs_time_marks`
     (`"start"`, `"middle"`, `"end"`) and `obs_time_zone` (`"utc"`, `"local"`,
     with the observer's `time_zone` in the user metadata). `tzdata` is a new
