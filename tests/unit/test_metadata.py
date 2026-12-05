@@ -201,7 +201,7 @@ class TestAirmassFromMetadata:
             "dec": "@OBJCTDEC",
             "egain": 1.0,
         }
-        profile = make_profile(name="Renamed", header_map=custom_map)
+        profile = make_profile(name="Renamed", header_map=custom_map, gain_setting=None)
         ra, dec = self._pointing_at_altitude(89.0)
         header = fits.Header()
         header["NAXIS1"] = 50

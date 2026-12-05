@@ -2281,7 +2281,7 @@ class TestCheckFrameConsistency:
     def test_gain_setting_mismatch_stops_the_run(self):
         """A frame at another gain setting raises, naming the frame and both gains."""
         header = _consistency_header(GAIN=100)
-        with pytest.raises(GainSettingError, match="bad.fits.*100.*80"):
+        with pytest.raises(GainSettingError, match=r"bad\.fits.*100.*80"):
             scripts.check_frame_consistency("bad.fits", header, self._prep())
 
     def test_null_gain_setting_is_not_checked(self):

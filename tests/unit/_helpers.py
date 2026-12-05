@@ -39,13 +39,14 @@ def make_profile(**fields: object) -> InstrumentProfile:
     """
     Build an `InstrumentProfile` from ``fields``.
 
-    The two fields without a default take the bundled Seestar50 profile's
+    The three fields without a default take the bundled Seestar50 profile's
     values unless given; every other field not given takes its class default.
     """
     seestar = load_instrument("Seestar50")
     required = {
         "photometry_faint_mag_limit": seestar.photometry_faint_mag_limit,
         "max_plane_rms_pix": seestar.max_plane_rms_pix,
+        "gain_setting": seestar.gain_setting,
     }
     return InstrumentProfile(**{**required, **fields})
 

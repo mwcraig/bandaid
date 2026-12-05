@@ -239,7 +239,7 @@ def _inherit_header_identity(profile, previous):
     """
     inherited = {}
     # The "retune one knob" override shape -- InstrumentProfile(name='Seestar50',
-    # thresh=9.9, plus the two required fields) -- otherwise leaves
+    # thresh=9.9, plus the three required fields) -- otherwise leaves
     # header_match at the bare-class default (empty), silently stripping
     # the replaced profile's detection rule: detect_instrument would then
     # have no candidates for this name at all.
@@ -298,7 +298,8 @@ def register_instrument(profile, *, replace=False):
       omits ``header_match``, the replaced profile's ``header_match`` is
       inherited (rather than silently emptied), so the "retune one knob"
       shape -- e.g. ``InstrumentProfile(name='Seestar50', thresh=9.9,
-      photometry_faint_mag_limit=15.0, max_plane_rms_pix=1.0)`` -- keeps that
+      photometry_faint_mag_limit=15.0, max_plane_rms_pix=1.0, gain_setting=80)``
+      -- keeps that
       name auto-detectable. An explicitly supplied
       ``header_match``, including ``()``, is honoured as given.
       ``star_flaggers`` is inherited the same way, so the replacement keeps

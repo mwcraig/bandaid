@@ -42,6 +42,7 @@ EXPECTED_SEESTAR_PIXSCALE = 2.376
 EXPECTED_SOLVE_POOL_SCALE = 0.9
 EXPECTED_SEESTAR_FAINT_MAG_LIMIT = 15.0
 EXPECTED_SEESTAR_MAX_PLANE_RMS_PIX = 1.0
+EXPECTED_SEESTAR_GAIN_SETTING = 80
 
 
 class TestHeaderMatchRule:
@@ -111,7 +112,7 @@ class TestLoadInstrument:
     def test_seestar_states_its_gain_setting(self):
         """The bundled Seestar50 is for gain setting 80, read from ``GAIN``."""
         profile = load_instrument("Seestar50")
-        assert profile.gain_setting == 80
+        assert profile.gain_setting == EXPECTED_SEESTAR_GAIN_SETTING
         assert profile.header_map["gain_setting"] == "@GAIN"
 
     def test_cone_radius_margin_default(self):
@@ -536,7 +537,8 @@ class TestFileRoundTrip:
         path = tmp_path / "old.json"
         path.write_text(
             '{"name": "Old", "photometry_faint_mag_limit": 15.0, '
-            '"max_plane_rms_pix": 1.0, "header_center_offset": null}'
+            '"max_plane_rms_pix": 1.0, "gain_setting": null, '
+            '"header_center_offset": null}'
         )
         assert InstrumentProfile.from_file(path).header_frame == "icrs"
 

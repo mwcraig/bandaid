@@ -390,6 +390,7 @@ class TestValidators:
             "name": "Other",
             "photometry_faint_mag_limit": 15.0,
             "max_plane_rms_pix": 1.0,
+            "gain_setting": None,
             "header_center_offset": None,
         }
         original = dict(data)

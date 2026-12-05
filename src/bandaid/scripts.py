@@ -41,6 +41,7 @@ from .exceptions import (
     ClockChangeError,
     FrameError,
     FrameMetadataError,
+    GainSettingError,
     InstrumentDetectionError,
     NoUsableStarsError,
     PSFFitError,
@@ -1629,6 +1630,8 @@ def check_frame_consistency(file, header, prep):
     FrameMetadataError
         If the header cannot be resolved into the metadata needed to perform
         the checks.
+    GainSettingError
+        If the profile states a ``gain_setting`` and the frame's differs.
 
     Notes
     -----
@@ -1658,6 +1661,14 @@ def check_frame_consistency(file, header, prep):
         # metadata_from_header has only the header, not the path; label it here.
         exc.file = file
         raise
+    gain_setting = metadata.get("gain_setting")
+    if batch_instrument.gain_setting not in (None, gain_setting):
+        msg = (
+            f"{file}: taken at gain setting {gain_setting}, but the "
+            f"{batch_instrument.name} profile is for gain setting "
+            f"{batch_instrument.gain_setting}"
+        )
+        raise GainSettingError(msg)
     shape = (metadata["height"], metadata["width"])
     if shape != tuple(prep.shape):
         msg = f"frame shape {shape} does not match batch shape {tuple(prep.shape)}"
@@ -2390,6 +2401,9 @@ def process_frame(
 
     Raises
     ------
+    GainSettingError
+        If the frame was taken at a gain setting other than the profile's,
+        whatever ``fail_fast`` says.
     Exception
         Any unexpected (non-`FrameError`) error raised while processing the
         frame, when ``fail_fast`` is True (the default).
@@ -2456,6 +2470,8 @@ def process_frame(
             # the other skips below, so the outcome is final on return.
             msg = "no stars survived photometry filtering in any filter"
             raise NoUsableStarsError(msg)  # noqa: TRY301
+    except GainSettingError:
+        raise
     except FrameError as exc:
         # Expected per-frame failure: report the skip.
         _warn_frame_skip(name, exc)

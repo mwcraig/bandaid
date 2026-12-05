@@ -26,6 +26,7 @@ __all__ = [
     "FrameError",
     "FrameMetadataError",
     "GaiaQueryError",
+    "GainSettingError",
     "InstrumentDetectionError",
     "NoUsableStarsError",
     "PSFFitError",
@@ -214,6 +215,19 @@ class CatalogTruncationError(BatchPrepError):
 
     Photometry targets brighter than the instrument's
     ``photometry_faint_mag_limit`` were dropped, so the batch cannot be trusted.
+    """
+
+
+class GainSettingError(BandaidError):
+    """
+    A frame was taken at a gain setting other than its profile's; the run stops.
+
+    Notes
+    -----
+    The profile's ``egain`` and ``photometry_faint_mag_limit`` hold at its
+    ``gain_setting`` only, so a frame at another setting would get wrong
+    uncertainties. Not a `FrameError`: the frame is not skipped, whatever
+    ``fail_fast`` says.
     """
 
 
