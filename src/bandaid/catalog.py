@@ -16,7 +16,8 @@ access and no caching code of our own. Inspect the cache with
 When a server times out or answers with an error, the query moves on to the
 next server in :data:`VIZIER_SERVERS`, and the failed answer is removed from
 astroquery's cache so a retry asks the server again. If every VizieR server
-fails, the GAVO Heidelberg TAP service is the last resort; its answers go
+fails, the GAVO Heidelberg TAP service is the last resort, asked up to
+:data:`GAVO_TRIES` times; its answers go
 through astroquery's cache too, in a separate ``_GavoTap`` directory next to
 the VizieR one that ``Vizier.clear_cache()`` does not touch, and a failed one
 is removed the same way.
@@ -86,6 +87,10 @@ VIZIER_SERVERS = (
 GAVO_TAP_SYNC_URL = "https://dc.g-vo.org/tap/sync"
 GAVO_GAIA_TABLE = "gaia.dr3lite"
 GAVO_TAP_SERVER = "dc.g-vo.org"
+# GAVO stops a query at about 21 s. On dense fields only a polygon around the
+# circle answered in time (3 to 16 s, 2026-12-05), and the first try often failed.
+GAVO_TRIES = 3
+GAVO_POLYGON_SIDES = 24
 # Seconds to wait to connect to a server, then for each read from it. A host
 # that is down is skipped after the first; a slow but healthy query gets the
 # second, which is astroquery's default, since CDS sends nothing until a cone
@@ -400,9 +405,18 @@ def _query_gavo_tap(center, radius, *, limit, mag_limit):
     uses raw ``http.client`` connections with no timeout. The answer is
     cached by astroquery like a VizieR one, and a failed answer is removed
     from the cache before its error propagates; see `_read_and_evict`.
+
+    The query also bounds the cone with a polygon whose sides lie 1% outside
+    it, so GAVO answers dense fields in time and the cone alone decides which
+    stars come back.
     """
     ra = center.icrs.ra.deg
     dec = center.icrs.dec.deg
+    corners = center.icrs.directional_offset_by(
+        np.arange(GAVO_POLYGON_SIDES) * 360 / GAVO_POLYGON_SIDES * u.deg,
+        1.01 * radius / math.cos(math.pi / GAVO_POLYGON_SIDES) * u.deg,
+    )
+    polygon = ", ".join(f"{c.ra.deg:.6f}, {c.dec.deg:.6f}" for c in corners)
     mag_cut = "" if mag_limit is None else f" AND phot_g_mean_mag <= {mag_limit}"
     # Every interpolated value is a number or a module constant.
     query = (
@@ -410,7 +424,8 @@ def _query_gavo_tap(center, radius, *, limit, mag_limit):
         f'ra AS "{_RA_COL}", dec AS "{_DEC_COL}", '
         f'pmra AS "{_PMRA_COL}", pmdec AS "{_PMDEC_COL}" '
         f"FROM {GAVO_GAIA_TABLE} "
-        f"WHERE DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', {ra}, {dec})) "
+        f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), POLYGON('ICRS', {polygon})) "
+        f"AND DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', {ra}, {dec})) "
         f"<= {radius}{mag_cut} ORDER BY phot_g_mean_mag"
     )
     gavo = _GavoTap()
@@ -504,7 +519,7 @@ def cached_gaia_radecs(
     radius = _fov_to_radius_deg(fov)
 
     servers = [(server, partial(_query_vizier, server)) for server in VIZIER_SERVERS]
-    servers.append((GAVO_TAP_SERVER, _query_gavo_tap))
+    servers += [(GAVO_TAP_SERVER, _query_gavo_tap)] * GAVO_TRIES
     last_error = None
     for server, query in servers:
         try:
@@ -518,7 +533,7 @@ def cached_gaia_radecs(
             )
             last_error = exc
     else:
-        tried = ", ".join(server for server, _ in servers)
+        tried = ", ".join([*VIZIER_SERVERS, GAVO_TAP_SERVER])
         msg = (
             f"no Gaia server answered the query; tried {tried}; "
             f"last error: {_describe_failure(last_error)}"

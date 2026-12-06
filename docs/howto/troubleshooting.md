@@ -95,11 +95,11 @@ passed-over frames still appear in the manifest as `skipped:` rows. Causes:
 - `edge_margin_px` is half the smaller frame side or more.
 - The Gaia query failed on every server ("could not query Gaia for the field
     at ..."). bandaid tries CDS VizieR, then the IDIA and CfA mirrors, then the
-    GAVO Heidelberg TAP service, giving each 10 s to connect and 60 s to start
-    answering; GAVO itself stops a query that takes more than about 20 s and
-    reports that as an error. A warning is logged as each server is skipped (a
-    timeout, a failure status, or the server's own error text). In the browser
-    each server instead gets one 70 s limit for the whole request
+    GAVO Heidelberg TAP service, giving each request 10 s to connect and 60 s to
+    start answering; GAVO itself stops a query that takes more than about 20 s
+    and reports that as an error, so it is asked up to three times. A warning is
+    logged for each failed request (a timeout, a failure status, or the server's
+    own error text). In the browser each request instead gets one 70 s limit
     (`TimeoutError` past it), and a refused connection, a missing CORS header
     or an error status all surface as the same `NetworkError`. Usually this is
     an outage on the catalog side; a failed answer is never cached, so just run
