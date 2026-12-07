@@ -390,6 +390,7 @@ class TestValidators:
             "name": "Other",
             "photometry_faint_mag_limit": 15.0,
             "max_plane_rms_pix": 1.0,
+            "gain_setting": None,
             "header_center_offset": None,
         }
         original = dict(data)
@@ -412,14 +413,23 @@ class TestValidators:
             SourceSelectionConfig(contaminant_mag_offset=float("inf"))
 
     @pytest.mark.parametrize(
-        "field", ["photometry_faint_mag_limit", "max_plane_rms_pix"]
+        "field", ["photometry_faint_mag_limit", "max_plane_rms_pix", "gain_setting"]
     )
     def test_profile_field_is_required(self, field):
-        """A profile must state its faint limit and plane-rms limit."""
-        fields = {"photometry_faint_mag_limit": 15.0, "max_plane_rms_pix": 1.0}
+        """A profile must state its faint limit, plane-rms limit and gain setting."""
+        fields = {
+            "photometry_faint_mag_limit": 15.0,
+            "max_plane_rms_pix": 1.0,
+            "gain_setting": None,
+        }
         del fields[field]
         with pytest.raises(ValidationError, match=field):
             InstrumentProfile(**fields)
+
+    def test_gain_setting_needs_a_header_map_entry(self):
+        """A profile with a gain setting must map the header keyword that carries it."""
+        with pytest.raises(ValidationError, match="gain_setting"):
+            make_profile(gain_setting=80, header_map={"egain": 1.0})
 
     @pytest.mark.parametrize(
         ("section", "key", "names"),

@@ -60,6 +60,7 @@ defaults. The file format is in
 | `name`                        | `str`                            | `"Seestar50"` | Registry key.                                                                                                                                                                                                                                  |
 | `photometry_faint_mag_limit`  | `float`, finite                  | required      | Faintest Gaia G magnitude photometered, at the telescope's recommended gain setting and exposure.                                                                                                                                              |
 | `max_plane_rms_pix`           | `float`, `> 0`                   | required      | A frame whose position plane rms (pixels) exceeds this is skipped.                                                                                                                                                                             |
+| `gain_setting`                | `int \| None`                    | required      | Camera gain setting the profile was measured at, or `None`. See [Instrument profiles](instrument_profiles.md#gain-setting).                                                                                                                    |
 | `thresh`                      | `float`, `> 0`                   | `0.5`         | Detection threshold in background sigma.                                                                                                                                                                                                       |
 | `detection_opening`           | `int`, `>= 1`                    | `5`           | Morphological-opening kernel gating faint detections.                                                                                                                                                                                          |
 | `fwhm_cutout_half`            | `int`, `>= 1`                    | `25`          | Half-width in pixels of the PSF cutout for the FWHM fit.                                                                                                                                                                                       |
@@ -79,8 +80,8 @@ defaults. The file format is in
 | `header_match`                | `tuple[HeaderMatchRule]`         | `()`          | Rules used by `detect_instrument`; empty means never auto-detected.                                                                                                                                                                            |
 | `star_flaggers`               | `tuple[str]`                     | `()`          | Names of registered star flaggers run on every frame; see [Instrument profiles](instrument_profiles.md#star_flaggers).                                                                                                                         |
 
-The bundled `Seestar50` profile states `photometry_faint_mag_limit` (`15.0`)
-and `max_plane_rms_pix` (`1.0`) and overrides six fields: `header_match`
+The bundled `Seestar50` profile states `photometry_faint_mag_limit` (`15.0`),
+`max_plane_rms_pix` (`1.0`) and `gain_setting` (`80`) and overrides six fields: `header_match`
 (`INSTRUME == "Seestar S50"`), `wcs_scale_tolerance` (`0.005`),
 `wcs_pointing_tolerance` (`0.30`), `header_frame` (`"fk5"`), `header_equinox`
 (`"date"`) and `star_flaggers` (`["seestar_core_replaced"]`). The twirl star counts, WCS match tolerance and minimum star counts

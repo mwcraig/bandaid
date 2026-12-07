@@ -1279,6 +1279,7 @@ def _write_seestar_fits(path, image):
     ccd.header["INSTRUME"] = "Seestar S50"
     ccd.header["DATE-OBS"] = "2024-01-01T00:00:00"
     ccd.header["BAYERPAT"] = "RGGB"
+    ccd.header["GAIN"] = 80
     # Real Seestar frames carry pointing and site so airmass derives (issue #29);
     # without them build_photometry_table now skips the frame.
     ccd.header["RA"] = 10.0

@@ -103,10 +103,12 @@ class TestLoadInstrument:
         assert profile.cone_radius_margin == default.cone_radius_margin
 
     def test_seestar_states_faint_limit_and_plane_rms(self):
-        """The bundled Seestar50 states its faint limit and plane-rms limit."""
+        """The bundled Seestar50 states its faint limit, plane-rms limit and gain."""
         profile = load_instrument("Seestar50")
         assert profile.photometry_faint_mag_limit == EXPECTED_SEESTAR_FAINT_MAG_LIMIT
         assert profile.max_plane_rms_pix == EXPECTED_SEESTAR_MAX_PLANE_RMS_PIX
+        assert profile.gain_setting == 80  # noqa: PLR2004
+        assert profile.header_map["gain_setting"] == "@GAIN"
 
     def test_cone_radius_margin_default(self):
         """The cone margin defaults to 0.4 deg, so small pointing jitter is covered."""
@@ -530,7 +532,8 @@ class TestFileRoundTrip:
         path = tmp_path / "old.json"
         path.write_text(
             '{"name": "Old", "photometry_faint_mag_limit": 15.0, '
-            '"max_plane_rms_pix": 1.0, "header_center_offset": null}'
+            '"max_plane_rms_pix": 1.0, "gain_setting": null, '
+            '"header_center_offset": null}'
         )
         assert InstrumentProfile.from_file(path).header_frame == "icrs"
 
