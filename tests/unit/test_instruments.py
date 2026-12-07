@@ -71,6 +71,34 @@ class TestHeaderMatchRule:
         rule = HeaderMatchRule(keyword="INSTRUME", pattern="Seestar S50")
         assert rule.matches(header) is expected
 
+    @pytest.mark.parametrize(
+        ("header", "expected"),
+        [
+            ({"INSTRUME": "Scope Pro_1234abcd Tele Camera"}, True),
+            ({"INSTRUME": "  scope pro_0a1b2c3d tele camera "}, True),
+            ({"INSTRUME": "Scope Pro_1234abcd Wide Camera"}, False),
+            ({"INSTRUME": "Scope Pro_1234abcd Tele Camera 2"}, False),
+            ({}, False),
+        ],
+        ids=["unit-id", "case-and-space", "other-camera", "trailing-text", "absent"],
+    )
+    def test_regex_rule_matches_the_whole_value(self, header, expected):
+        """A regex rule matches the whole stripped value, ignoring case."""
+        rule = HeaderMatchRule(
+            keyword="INSTRUME", pattern=r"Scope Pro_[0-9a-f]+ Tele Camera", regex=True
+        )
+        assert rule.matches(header) is expected
+
+    def test_pattern_is_literal_unless_regex_is_set(self):
+        """Without ``regex`` the pattern's special characters are plain text."""
+        rule = HeaderMatchRule(keyword="INSTRUME", pattern="Scope .*")
+        assert rule.matches({"INSTRUME": "Scope Pro"}) is False
+
+    def test_invalid_regex_is_rejected_at_construction(self):
+        """A pattern that does not compile fails when the profile is loaded."""
+        with pytest.raises(ValueError, match="regular expression"):
+            HeaderMatchRule(keyword="INSTRUME", pattern="Scope (", regex=True)
+
 
 @pytest.fixture(autouse=True)
 def _isolate_registry(isolate_registry):
@@ -404,6 +432,18 @@ class TestRegisterConflicts:
         )
         register_instrument(other)
         assert load_instrument("OtherScope") is other
+
+    def test_regex_rules_differing_only_by_case_class_register_fine(self):
+        """Regexes that casefold alike but match disjoint values aren't a conflict."""
+        register_instrument(make_profile(
+            name="Digits",
+            header_match=(HeaderMatchRule(keyword="INSTRUME", pattern=r"Unit\d+", regex=True),),
+        ))
+        register_instrument(make_profile(
+            name="NonDigits",
+            header_match=(HeaderMatchRule(keyword="INSTRUME", pattern=r"Unit\D+", regex=True),),
+        ))
+        assert {"Digits", "NonDigits"} <= set(available_instruments())
 
     def test_no_header_match_registers_fine(self):
         """A profile with no ``header_match`` rules can never conflict."""

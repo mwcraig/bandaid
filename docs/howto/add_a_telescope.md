@@ -118,6 +118,21 @@ ones your headers use. The `header_map` directives and
 Omitted keys take their defaults, so leave the detection and PSF knobs out until
 you have a reason to tune them.
 
+If the keyword that identifies your telescope carries a per-unit part -- N.I.N.A.,
+for instance, writes the camera name with the unit's own id in it -- a literal
+`pattern` cannot match every unit. Set `"regex": true` and give a regular
+expression that matches the *whole* value (case-insensitively), pinning the model
+and letting the variable part float:
+
+```json
+"header_match": [{"keyword": "INSTRUME", "pattern": "MyCam Pro_[0-9a-f]+", "regex": true}]
+```
+
+Keep it specific enough that no other telescope's header matches it: two profiles
+that match the same frame raise an ambiguous-instrument error at detection time,
+not at registration. See
+[`header_match` and detection](../reference/instrument_profiles.md#header_match-and-detection).
+
 The output format also requires the observer and site. Those belong to the
 person running the telescope, so put them in a JSON file and pass it
 with `--user-metadata` in steps 3 and 4:
@@ -252,12 +267,18 @@ repository.
 
 1. Save the profile as `src/bandaid/meta_json_files/<Name>/profile.json`. Declare
     a `header_match` rule on a keyword that identifies the telescope model, such as
-    `INSTRUME`, not a per-unit value such as a serial number.
+    `INSTRUME`. If that keyword's value carries a per-unit part such as a serial
+    number, match the stable model portion with a `"regex": true` rule instead of
+    the whole literal value.
 1. Add the name to `test_lists_exactly_the_bundled_profiles` in
     `tests/unit/test_instruments.py`. That test pins the full set of bundled
     profiles.
 1. Run `test_bundled_profiles_have_pairwise_disjoint_header_match_rules` in the
     same file. It fails if your `header_match` collides with another profile's.
+    It compares rules exactly, so it catches a duplicated rule but not a greedy
+    regex that happens to cover another profile's value; that overlap surfaces
+    only at detection time, so check your pattern against the other bundled
+    profiles' values yourself.
 1. Open a pull request. Say how each value in the profile was measured and on
     what data. No registry code changes are needed: `available_instruments()`
     scans `meta_json_files/` for every `<name>/profile.json`.

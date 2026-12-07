@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A `header_match` rule can set `"regex": true`, for a camera name that
+    includes the unit's own id.
 - Instrument profiles can say what the header time marks: `obs_time_marks`
     (`"start"`, `"middle"`, `"end"`) and `obs_time_zone` (`"utc"`, `"local"`,
     with the observer's `time_zone` in the user metadata). `tzdata` is a new

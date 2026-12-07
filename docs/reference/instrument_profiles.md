@@ -100,7 +100,9 @@ skips the frame; for any other key the frame is skipped with
 ## `header_match` and detection
 
 A `HeaderMatchRule` matches when `keyword` is present in the header and its value
-equals `pattern` after stripping whitespace and casefolding. A profile matches
+equals `pattern` after stripping whitespace and casefolding. With `"regex": true`
+`pattern` is instead a regular expression that must match the whole stripped
+value, ignoring case, for a value that carries a per-unit part. A profile matches
 when any of its rules match. `detect_instrument(header)` considers every
 bundled or registered profile with a non-empty `header_match` and returns the one
 that matches; zero or several matches raise `InstrumentDetectionError`, naming the

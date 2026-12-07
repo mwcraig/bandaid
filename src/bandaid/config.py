@@ -30,6 +30,7 @@ are deliberately *not* modelled here: mis-setting them stalls or breaks the WCS
 solve, so they stay as locked module constants in :mod:`bandaid.photometry`.
 """
 
+import re
 from collections.abc import Mapping
 from pathlib import Path
 from types import MappingProxyType
@@ -276,10 +277,14 @@ class HeaderMatchRule(BaseModel, frozen=True):
     """
     One FITS-header keyword/value rule used to auto-detect an instrument.
 
-    A rule matches a header when ``keyword`` is present and its value, after
-    stripping surrounding whitespace and casefolding, equals ``pattern``
-    treated the same way. No glob or regex support is needed: the values
-    involved (e.g. ``INSTRUME``) are short, stable device-identity strings.
+    A rule matches a header when ``keyword`` is present and its value matches
+    ``pattern``, ignoring case and surrounding whitespace.
+
+    Notes
+    -----
+    ``pattern`` is plain text unless ``regex`` is set. A regular expression is
+    for a value that carries a per-unit part, such as a camera name that
+    includes the unit's serial number.
 
     Attributes
     ----------
@@ -288,10 +293,25 @@ class HeaderMatchRule(BaseModel, frozen=True):
     pattern : str
         The expected value for that keyword, compared case-insensitively
         after stripping whitespace from both sides.
+    regex : bool, optional
+        Treat ``pattern`` as a regular expression that must match the whole
+        stripped value. Default False.
     """
 
     keyword: str
     pattern: str
+    regex: bool = False
+
+    @model_validator(mode="after")
+    def _regex_compiles(self) -> "HeaderMatchRule":
+        """Reject a regular expression that does not compile."""
+        if self.regex:
+            try:
+                re.compile(self.pattern)
+            except re.error as exc:
+                msg = f"pattern {self.pattern!r} is not a regular expression: {exc}"
+                raise ValueError(msg) from exc
+        return self
 
     def matches(self, header) -> bool:
         """
@@ -321,6 +341,9 @@ class HeaderMatchRule(BaseModel, frozen=True):
         value = header.get(self.keyword)
         if value is None:
             return False
+        if self.regex:
+            found = re.fullmatch(self.pattern, str(value).strip(), re.IGNORECASE)
+            return found is not None
         return str(value).strip().casefold() == self.pattern.strip().casefold()
 
 

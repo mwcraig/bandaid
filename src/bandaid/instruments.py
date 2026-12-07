@@ -202,20 +202,26 @@ def _rule_identity(rule):
     Returns
     -------
     tuple of str
-        ``(keyword.upper(), pattern.strip().casefold())``.
+        ``(keyword.upper(), pattern)``: a plain ``pattern`` is stripped and
+        casefolded, a regex ``pattern`` is kept verbatim.
 
     Notes
     -----
     Two rules that agree on this pair are a conflict when they belong to
     differently-named profiles: they match exactly the same header values for
     an `astropy.io.fits.Header` input, whose ``.get`` is itself
-    case-insensitive on the keyword. This normalisation is *not* the one
-    :meth:`~bandaid.config.HeaderMatchRule.matches` applies for a plain
-    `collections.abc.Mapping` input, though -- ``matches`` does no keyword-case
-    folding of its own there, so a mapping whose keys are not uppercase FITS
-    convention can disagree with this conflict check.
+    case-insensitive on the keyword. A plain pattern is stripped and casefolded
+    to mirror what :meth:`~bandaid.config.HeaderMatchRule.matches` compares; a
+    regex pattern is kept verbatim because casefolding it would conflate
+    patterns that match disjoint values -- ``Unit\\d+`` and ``Unit\\D+``
+    casefold alike yet can never match the same string. This normalisation is
+    *not* the one ``matches`` applies for a plain `collections.abc.Mapping`
+    input, though -- ``matches`` does no keyword-case folding of its own there,
+    so a mapping whose keys are not uppercase FITS convention can disagree with
+    this conflict check.
     """
-    return (rule.keyword.upper(), rule.pattern.strip().casefold())
+    pattern = rule.pattern if rule.regex else rule.pattern.strip().casefold()
+    return (rule.keyword.upper(), pattern)
 
 
 def _inherit_header_identity(profile, previous):
