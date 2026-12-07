@@ -199,7 +199,7 @@ class TestAvailableInstruments:
         dropping a bundled ``meta_json_files/<name>/profile.json`` is a
         deliberate, reviewed change to this list rather than a silent one.
         """
-        assert set(available_instruments()) == {"Seestar50"}
+        assert set(available_instruments()) == {"Seestar30Pro", "Seestar50"}
 
     def test_bundled_profiles_have_pairwise_disjoint_header_match_rules(self):
         """
@@ -426,6 +426,19 @@ class TestDetectInstrument:
         """A header carrying the Seestar50 INSTRUME value resolves to it."""
         profile = detect_instrument({"INSTRUME": "Seestar S50"})
         assert profile.name == "Seestar50"
+
+    def test_s30_pro_telephoto_header_selects_profile(self):
+        """Only telephoto S30 Pro images can use the measured calibration."""
+        header = {"CREATOR": "ZWO Seestar S30 Pro", "WIDECAM": 0}
+        assert detect_instrument(header).name == "Seestar30Pro"
+
+        header["WIDECAM"] = 1
+        with pytest.raises(InstrumentDetectionError):
+            detect_instrument(header)
+
+        del header["WIDECAM"]
+        with pytest.raises(InstrumentDetectionError):
+            detect_instrument(header)
 
     def test_real_telescop_serial_does_not_block_detection(self):
         """

@@ -1,0 +1,50 @@
+{
+    "name": "Seestar30Pro",
+    "photometry_faint_mag_limit": 15.0,
+    "max_plane_rms_pix": 1.0,
+    "wcs_scale_tolerance": 0.005,
+    "header_frame": "fk5",
+    "header_equinox": "date",
+    "obs_time_marks": "start",
+    "obs_time_zone": "utc",
+    "header_match": [
+        {
+            "keyword": "CREATOR",
+            "pattern": "ZWO Seestar S30 Pro",
+            "requires": [{"keyword": "WIDECAM", "pattern": "0"}]
+        }
+    ],
+    "header_map": {
+        "_scope": "For 2160 x 3840 unstacked telephoto FITS at camera gain 200 with the IR-cut filter. Supply observer and site_elev. Supply tel_firmware when PROGRAM is empty.",
+        "_timing": "DATE-OBS marks exposure start. Use EXPTIME for elapsed time. DATE-EXP varied from 9.28 to 11.31 s after DATE-OBS in the inspected 10 s frames.",
+        "_geometry": "Five app frames solved at about 3.668 arcsec/pixel. In all five, FK5 of date puts the header pointing closer to the solved center than ICRS. The radius is half the frame diagonal.",
+        "_adc_depth": "Sony documents 10- and 12-bit operation for the IMX585. At camera gain 200, about 99.8 percent of sampled Alpaca pixels occupy a 16-ADU grid and clip at 65520, consistent with 12-bit readout.",
+        "_calibration": "Two gain-200 Alpaca flat sequences with 22 levels each reached at least 59789 ADU in every Bayer plane across nine sampled regions. The 59000 ADU cutoff includes the pedestal.",
+        "_egain": "Per-channel gain is the mean of two gain-200 photon-transfer fits in the 8000 to 48000 Alpaca ADU range. The TG fit combines the two green planes at each exposure. The profile uses these measured values for the app FITS.",
+        "obs_time": "@DATE-OBS",
+        "exposure": "@EXPTIME",
+        "block_filter": "@FILTER",
+        "tel_manufac": "@PRODUCER",
+        "tel_model": "Seestar S30 Pro",
+        "tel_firmware": "@PROGRAM",
+        "site_lat": "@SITELAT",
+        "site_lon": "@SITELONG",
+        "airmass": "@AIRMASS",
+        "ra": "@RA",
+        "dec": "@DEC",
+        "refframe": "ICRS",
+        "bayerpat": "@BAYERPAT",
+        "roworder": "top-down",
+        "xbayroff": 0,
+        "ybayroff": 0,
+        "pixscale": 3.668,
+        "fov_rad": 2.244,
+        "adc_depth": 12,
+        "largest_usable_adu_value": 59000,
+        "egain": {"TR": 0.02953, "TG": 0.02980, "TB": 0.02960},
+        "stack": "@STACKCNT",
+        "#stack": 1,
+        "object": "@OBJECT",
+        "system_id": "@TELESCOP"
+    }
+}
