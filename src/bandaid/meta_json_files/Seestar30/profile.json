@@ -1,0 +1,50 @@
+{
+    "name": "Seestar30",
+    "photometry_faint_mag_limit": 13.0,
+    "max_plane_rms_pix": 1.0,
+    "wcs_scale_tolerance": 0.005,
+    "header_frame": "fk5",
+    "header_equinox": "date",
+    "obs_time_marks": "start",
+    "obs_time_zone": "utc",
+    "header_match": [
+        {
+            "keyword": "INSTRUME",
+            "pattern": "Seestar S30",
+            "requires": [{"keyword": "WIDECAM", "pattern": "0"}]
+        }
+    ],
+    "header_map": {
+        "_scope": "For unstacked 1080 x 1920 app FITS at camera gain 200, 10 s, and with the IR-cut filter. Supply observer and site_elev. Supply tel_firmware when PROGRAM is empty.",
+        "_timing": "DATE-OBS marks the UTC exposure start. Derive the midpoint and end by adding half or all of EXPTIME. In 2902 nominally 10 s frames, DATE-EXP was 10.48 to 11.31 s after DATE-OBS. The offset from the local filenames supports UTC.",
+        "_geometry": "Twelve app frames solved at 3.989 to 3.994 arcsec/pixel. In all twelve, FK5 of date puts the header pointing closer to the solved center than ICRS. The radius is half the frame diagonal.",
+        "_calibration": "After changing the attenuation material, two gain-200 Alpaca flat sequences put at least 61443 ADU within the linear range of every Bayer plane across nine sampled regions. The 61000 ADU cutoff includes the pedestal.",
+        "_adc_depth": "More than 99.7 percent of measured Alpaca flat pixels fall on a 16-ADU grid, with a clipping value of 65520. This is consistent with 12-bit readout.",
+        "_egain": "Mean of four gain-200 Alpaca photon-transfer fits using linear base levels with means between 3500 and 48000 ADU. The TG fit combines both green planes at each exposure. The observer confirmed the same calibration applies to app FITS.",
+        "obs_time": "@DATE-OBS",
+        "exposure": "@EXPTIME",
+        "block_filter": "@FILTER",
+        "tel_manufac": "@PRODUCER",
+        "tel_model": "@INSTRUME",
+        "tel_firmware": "@PROGRAM",
+        "site_lat": "@SITELAT",
+        "site_lon": "@SITELONG",
+        "airmass": "@AIRMASS",
+        "ra": "@RA",
+        "dec": "@DEC",
+        "refframe": "ICRS",
+        "bayerpat": "@BAYERPAT",
+        "roworder": "top-down",
+        "xbayroff": 0,
+        "ybayroff": 0,
+        "pixscale": 3.992,
+        "fov_rad": 1.221,
+        "adc_depth": 12,
+        "largest_usable_adu_value": 61000,
+        "egain": {"TR": 0.05948, "TG": 0.05921, "TB": 0.05959},
+        "stack": "@STACKCNT",
+        "#stack": 1,
+        "object": "@OBJECT",
+        "system_id": "@TELESCOP"
+    }
+}

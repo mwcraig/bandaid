@@ -199,7 +199,7 @@ class TestAvailableInstruments:
         dropping a bundled ``meta_json_files/<name>/profile.json`` is a
         deliberate, reviewed change to this list rather than a silent one.
         """
-        assert set(available_instruments()) == {"Seestar50"}
+        assert set(available_instruments()) == {"Seestar30", "Seestar50"}
 
     def test_bundled_profiles_have_pairwise_disjoint_header_match_rules(self):
         """
@@ -421,6 +421,23 @@ class TestRegisterConflicts:
 
 class TestDetectInstrument:
     """``detect_instrument`` auto-selects a profile from a frame header."""
+
+    def test_telephoto_header_selects_seestar30(self):
+        """An S30 telephoto FITS header selects the S30 profile."""
+        profile = detect_instrument({"INSTRUME": "Seestar S30", "WIDECAM": 0})
+        assert profile.name == "Seestar30"
+
+    @pytest.mark.parametrize(
+        "header",
+        [
+            {"INSTRUME": "Seestar S30", "WIDECAM": 1},
+            {"INSTRUME": "Seestar S30"},
+            {"INSTRUME": "Seestar S30 Pro", "WIDECAM": 0},
+        ],
+    )
+    def test_seestar30_requires_model_and_telephoto_flag(self, header):
+        """The S30 profile requires both the model and the telephoto flag."""
+        assert not load_instrument("Seestar30").matches_header(header)
 
     def test_instrume_match_selects_seestar50(self):
         """A header carrying the Seestar50 INSTRUME value resolves to it."""

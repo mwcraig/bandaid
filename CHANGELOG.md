@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Bundle a Seestar S30 instrument profile for unstacked IR-cut FITS at gain 200.
 - Instrument profiles can say what the header time marks: `obs_time_marks`
     (`"start"`, `"middle"`, `"end"`) and `obs_time_zone` (`"utc"`, `"local"`,
     with the observer's `time_zone` in the user metadata). `tzdata` is a new
