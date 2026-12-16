@@ -72,7 +72,7 @@ GAIA_DR3_EPOCH = 2016.0
 
 # VizieR servers tried in order. CDS first; then IDIA, which answers Gaia DR3
 # cones itself and sends CORS headers; then CfA, the last VizieR server before
-# the GAVO TAP service below, since its behaviour varies: on 2026-10-27 it
+# the GAVO TAP service below, since its behavior varies: on 2026-10-27 it
 # answered HTTP 504 without CORS headers after about 60 s and a few hours
 # later HTTP 200 in about 6 s, and on 2026-10-20 it redirected to CDS. The
 # other mirrors hang or are gone.

@@ -179,7 +179,7 @@ _FITS_SUFFIXES = (
 
 def _is_fits(path):
     """
-    Return whether ``path`` ends with a recognised FITS suffix.
+    Return whether ``path`` ends with a recognized FITS suffix.
 
     Uses the whole name (not :attr:`pathlib.Path.suffix`) so the compound
     compressed forms such as ``.fits.gz`` are matched as well.
@@ -447,7 +447,7 @@ def _cnn_class_g_cut(coords, gaia_g, center, shape, pixscale, class_size):
 
     Notes
     -----
-    The circle is centred on `center` and has the area of the frame, so it
+    The circle is centered on `center` and has the area of the frame, so it
     holds about as many targets as a frame does and does not depend on where
     the frame's edges fall. The cut is a property of the catalog and the
     field, never of one frame, so a star's class is the same on every frame.
@@ -1305,7 +1305,7 @@ def prepare_batch(
     # from the prep frame's pointing is still covered by the catalog.
     # estimate_center_from_header knows a bad pointing but not which file it came
     # from; attach prep_file so the failure names the frame, like the obs_time/
-    # metadata_from_header labelling above.
+    # metadata_from_header labeling above.
     try:
         center = estimate_center_from_header(metadata, instrument)
     except FrameMetadataError as exc:
@@ -1781,10 +1781,10 @@ def qa_record_ok(file, by_filter, *, forced_targets=None, pointing_offset=None):
     are stamped identically on every table); blank when no table has it (the
     flagger did not run), like the other columns of a step that did not run.
 
-    ``g_cut`` and the ``n_cnn_class`` and ``plane_*`` columns summarise the
+    ``g_cut`` and the ``n_cnn_class`` and ``plane_*`` columns summarize the
     centroid policy (see `~bandaid.photometry.centroid_with_catalog_model`) for the
     frame: the batch's magnitude cut, the number of CNN-class stars, whether the
-    no-plane fallback fired, and the fitted plane's star counts, rms, centre
+    no-plane fallback fired, and the fitted plane's star counts, rms, center
     offset and slopes in pixels. They are blank when the policy did not run
     and the ``plane_*`` columns are blank when the frame had no plane.
     """
@@ -2287,7 +2287,7 @@ class FrameResult:
     qa : dict
         The frame's QA record keyed by `QA_MANIFEST_COLUMNS`, every value a
         plain Python ``str``, ``int``, ``float``, ``bool`` or None at full
-        precision, so it serialises as JSON as is.
+        precision, so it serializes as JSON as is.
     pointing_offset : float or None
         The frame's header-center offset from the batch center in degrees, or
         None when the frame failed before it was known.

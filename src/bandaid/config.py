@@ -13,7 +13,7 @@ classes that this module makes explicit:
 - **Instrument / per-telescope** settings that depend on the pixel scale, the
   PSF, and the instrument's sensitivity, and should change only when pointing a
   different telescope at the sky -- the detection threshold, the
-  morphological-opening kernel, the FWHM-fit window, the bright-neighbour
+  morphological-opening kernel, the FWHM-fit window, the bright-neighbor
   contamination model, and the per-frame FITS-header dialect (`header_map`)
   that maps that telescope's headers onto the metadata the pipeline needs
   (`InstrumentProfile`).
@@ -22,11 +22,11 @@ The composing :class:`PhotometryConfig` bundles one of each. It is immutable
 (frozen) so a batch cannot mutate its inputs mid-run, and its fields are
 validated at construction so values that would silently break the pipeline are
 rejected up front. The defaults reproduce the legacy constants exactly, so
-existing callers that do not pass a config see no change in behaviour.
+existing callers that do not pass a config see no change in behavior.
 
 The solver-internal star counts and match tolerance (the twirl ``N_*_ALIGN``
 values, ``WCS_MATCH_TOLERANCE``, ``MIN_DETECTED_STARS``, ``MIN_STARS_FOR_PAIRS``)
-are deliberately *not* modelled here: mis-setting them stalls or breaks the WCS
+are deliberately *not* modeled here: mis-setting them stalls or breaks the WCS
 solve, so they stay as locked module constants in :mod:`bandaid.photometry`.
 """
 
@@ -81,7 +81,7 @@ class ApertureConfig(BaseModel, frozen=True):
 
     Notes
     -----
-    The background annulus is parametrised as positive *increments* outward from
+    The background annulus is parametrized as positive *increments* outward from
     the apertures (``gap``, ``annulus_width``) rather than absolute radii. Because
     both are strictly positive, the invariant the background estimate relies on
     (``max(radii) < inner_annulus < outer_annulus``) holds by construction, so no
@@ -137,18 +137,18 @@ class ApertureConfig(BaseModel, frozen=True):
 
 class SourceSelectionConfig(BaseModel, frozen=True):
     """
-    Settings selecting which catalogue stars are flagged and which reach the output.
+    Settings selecting which catalog stars are flagged and which reach the output.
 
     These knobs do not perform source *detection* (that is the instrument's
     ``thresh``/``detection_opening``). The photometry *targets* are the Gaia
     stars down to the instrument profile's ``photometry_faint_mag_limit``; the
-    *contaminant* catalogue runs ``contaminant_mag_offset`` magnitudes deeper.
+    *contaminant* catalog runs ``contaminant_mag_offset`` magnitudes deeper.
 
     Attributes
     ----------
     contaminant_mag_offset : float
         How many magnitudes deeper than the profile's
-        ``photometry_faint_mag_limit`` the *contaminant* catalogue runs. Must be
+        ``photometry_faint_mag_limit`` the *contaminant* catalog runs. Must be
         positive (and finite), which guarantees the contaminant list is always
         deeper than the target list.
     min_snr : float
@@ -200,7 +200,7 @@ class DriftConfig(BaseModel, frozen=True):
 # ``model_faint_positions`` starts with pydantic's protected ``model_`` prefix.
 class CentroidConfig(BaseModel, frozen=True, protected_namespaces=()):
     """
-    Settings for the measured-versus-modelled position policy of the centroiding step.
+    Settings for the measured-versus-modeled position policy of the centroiding step.
 
     Attributes
     ----------
@@ -214,7 +214,7 @@ class CentroidConfig(BaseModel, frozen=True, protected_namespaces=()):
         `~bandaid.scripts.prepare_batch` supplies both.
     cnn_class_size : int
         Number of catalog targets, brightest by Gaia G inside a circle of the
-        frame's area centred on the batch centre, that keep their CNN centroid.
+        frame's area centered on the batch center, that keep their CNN centroid.
         The Gaia G of the last of them sets the batch's magnitude cut.
     fit_n_stars : int
         Number of brightest (by Gaia G) stars surviving the edge margin on a
@@ -369,16 +369,16 @@ class InstrumentProfile(BaseModel, frozen=True):
         every faint detection both slows the CNN re-centroiding and inflates the
         FWHM (the CNN mis-centroids faint sources, smearing the stacked PSF).
     contamination_tolerance : float
-        Maximum fractional bright-neighbour spillover into the aperture before a
+        Maximum fractional bright-neighbor spillover into the aperture before a
         star is flagged, relative to the target flux the aperture encloses (the
         *measured* flux). How much spillover is acceptable depends on the
         instrument's sensitivity, so it is an instrument setting rather than a
         per-run science knob.
     moffat_beta : float
-        Moffat wing index used to model neighbour spillover -- a property of the
+        Moffat wing index used to model neighbor spillover -- a property of the
         instrument PSF.
     contamination_seeing_margin : float
-        Seeing-pessimism factor for the once-per-batch bright-neighbour
+        Seeing-pessimism factor for the once-per-batch bright-neighbor
         contamination flag. The flag is computed from the prep frame's FWHM
         but applied to every frame of the batch, so it is evaluated at
         ``prep-frame FWHM * contamination_seeing_margin``: pairs that would
@@ -422,19 +422,19 @@ class InstrumentProfile(BaseModel, frozen=True):
     cone_radius_margin : float
         Extra radius in degrees added to ``fov_rad`` for the once-per-batch Gaia
         query. It is the amount of pointing drift (between any frame and the
-        prep frame) that the batch catalogue covers. ``0.0`` queries exactly
+        prep frame) that the batch catalog covers. ``0.0`` queries exactly
         the prep frame's field, which leaves every frame whose header pointing
         differs at all from it partly uncovered.
     solve_pool_radius_scale : float
         Fraction of ``fov_rad`` used as the radius of each frame's plate-solve
-        star pool, centred on that frame's own header pointing. Must be ``> 0``.
+        star pool, centered on that frame's own header pointing. Must be ``> 0``.
     header_map : collections.abc.Mapping
         The per-frame FITS-header dialect for this telescope: a mapping of
         metadata key to a directive resolved by
         :func:`~bandaid.photometry.metadata_from_header` (``@KEY`` header
         lookups, ``!`` function calls, ``#key`` fallbacks, and plain literals).
         Stored as a read-only mapping so a shared/cached profile cannot be
-        mutated in place; serialises back to a plain ``dict``.
+        mutated in place; serializes back to a plain ``dict``.
     header_match : tuple of HeaderMatchRule
         FITS-header rules identifying frames from this telescope, used by
         :func:`~bandaid.instruments.detect_instrument` to auto-select a
@@ -686,7 +686,7 @@ class InstrumentProfile(BaseModel, frozen=True):
     @field_serializer("header_map")
     def _serialize_header_map(self, value) -> dict:
         """
-        Serialise ``header_map`` back to a plain ``dict`` for JSON output.
+        Serialize ``header_map`` back to a plain ``dict`` for JSON output.
 
         Parameters
         ----------
@@ -711,7 +711,7 @@ class InstrumentProfile(BaseModel, frozen=True):
         Parameters
         ----------
         path : str or pathlib.Path
-            Path to a JSON file holding a serialised profile.
+            Path to a JSON file holding a serialized profile.
 
         Returns
         -------
@@ -722,12 +722,12 @@ class InstrumentProfile(BaseModel, frozen=True):
 
     def to_file(self, path) -> None:
         """
-        Serialise this profile to a JSON file readable by :meth:`from_file`.
+        Serialize this profile to a JSON file readable by :meth:`from_file`.
 
         Parameters
         ----------
         path : str or pathlib.Path
-            Destination path for the serialised profile.
+            Destination path for the serialized profile.
         """
         Path(path).write_text(self.model_dump_json(indent=2))
 
@@ -749,7 +749,7 @@ class PhotometryConfig(BaseModel, frozen=True):
     drift : DriftConfig
         Centroid-drift cuts.
     centroid : CentroidConfig
-        The measured-versus-modelled position policy of the centroiding step.
+        The measured-versus-modeled position policy of the centroiding step.
     edge_margin_px : float
         Catalog stars whose projected position lies within this many pixels of
         a frame edge, or off the frame, are not measured. Must be positive and

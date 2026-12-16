@@ -108,7 +108,7 @@ __all__ = [
 # WCS. The image (detected) and Gaia (reference) lists are sliced *independently*
 # so the matcher can be handed more references than detections. The two ranked
 # lists order by different quantities (measured peak vs catalog G mag), so under
-# clouds/colour/saturation they diverge; a deeper Gaia pool then raises the
+# clouds/color/saturation they diverge; a deeper Gaia pool then raises the
 # bright-end overlap and is the documented robustness lever for starved frames.
 # DETECTION_OPENING = 3 roughly doubles the detections, which reshuffles the
 # brightest N_IMAGE_STARS_ALIGN handed to twirl; on SS Leo that cost 6 frames a
@@ -661,7 +661,7 @@ def _fwhm_from_coords(
     """
     Fit the image FWHM (px) from the effective PSF of the given sources.
 
-    With ``cnn=None`` this reproduces the legacy behaviour: peak-normalized 50x50
+    With ``cnn=None`` this reproduces the legacy behavior: peak-normalized 50x50
     cutouts taken at ``coords_xy`` (integer-pixel) are median-stacked and fit with a
     Gaussian. The stack inherits any error in ``coords_xy`` as extra width, so a
     detection opening that yields jittery centroids inflates the FWHM -- and hence the
@@ -729,7 +729,7 @@ def _gaussian_fwhm(epsf):
     Parameters
     ----------
     epsf : numpy.ndarray
-        2D peak-normalised effective PSF.
+        2D peak-normalized effective PSF.
 
     Returns
     -------
@@ -739,12 +739,12 @@ def _gaussian_fwhm(epsf):
     Notes
     -----
     This is ``eloy.psf.fit_gaussian`` (same model, seed and bounds) with a
-    tighter optimiser. The stack is wide and sits on a high floor, so the
+    tighter optimizer. The stack is wide and sits on a high floor, so the
     sum of squares has a shallow valley in the width and orientation
     parameters. With scipy's default L-BFGS-B tolerances the fit stops where
     the last-bit noise of the input puts it, and the FWHM can shift by a few
     percent between frames whose stacks differ at the 1e-12 level, or land in
-    a premature stop next to a second, lower minimum. Running the optimiser
+    a premature stop next to a second, lower minimum. Running the optimizer
     to floating-point noise, with a longer curvature history, makes it land
     at the same minimum every time (spread below 1e-6 on 196 production
     stacks) at no extra cost.
@@ -864,7 +864,7 @@ def _box_opening(mask, size):
 
 def _detect_stars(image, threshold=THRESH, opening=DETECTION_OPENING):
     """
-    Detect stars by thresholding, binary opening, and labelling.
+    Detect stars by thresholding, binary opening, and labeling.
 
     A bandaid-side replacement for ``eloy.detection.stars_detection`` with the
     same algorithm and identical output (regions, centroids, and order) at about
@@ -999,7 +999,7 @@ def calibration_sequence(
     copy it takes the result's ``detection_image``. Nothing downstream of
     detection mutates the array, so sharing the reference is safe. A
     `DegenerateBayerChannelError` raised by that single balance call is
-    labelled with ``file`` here, which is the whole of issue #61's contract
+    labeled with ``file`` here, which is the whole of issue #61's contract
     now that no second call site exists.
 
     Parameters
@@ -1362,7 +1362,7 @@ def _channel_egain(egain, filter_name):
 
     Notes
     -----
-    On a colour sensor the channels can have different gains (on the Seestar
+    On a color sensor the channels can have different gains (on the Seestar
     S50 the red channel's is about 0.046 e-/ADU, the green channel's 0.076
     and the blue channel's 0.078), so a profile may give one per channel. Every
     consumer of the gain goes through this function so that both forms work.
@@ -2462,8 +2462,8 @@ class OffsetPlane:
     Attributes
     ----------
     coeffs_x : numpy.ndarray
-        ``(3,)`` coefficients of the x offset: its value at the frame centre,
-        then its change from the centre to the right-hand and top edges (the
+        ``(3,)`` coefficients of the x offset: its value at the frame center,
+        then its change from the center to the right-hand and top edges (the
         coordinates are scaled to run from -1 to 1 across the frame).
     coeffs_y : numpy.ndarray
         ``(3,)`` coefficients of the y offset, in the same form.
@@ -2514,9 +2514,9 @@ def _fit_plane_models(nx, ny, delta):
     Parameters
     ----------
     nx : numpy.ndarray
-        ``(N,)`` frame-normalised x coordinates of the stars.
+        ``(N,)`` frame-normalized x coordinates of the stars.
     ny : numpy.ndarray
-        ``(N,)`` frame-normalised y coordinates of the stars.
+        ``(N,)`` frame-normalized y coordinates of the stars.
     delta : numpy.ndarray
         ``(2, N)`` CNN-minus-projected offsets, x row then y row.
 
@@ -2648,7 +2648,7 @@ class CentroidResult:
         could not measure) or ``"fallback_cnn"`` (a star outside the CNN class that
         took its CNN centroid because the frame had no plane). On a frame without
         a plane a class star the CNN could not measure keeps the ``"cnn"`` label at
-        its projected position, which is then the modelled position as well.
+        its projected position, which is then the modeled position as well.
     expected : numpy.ndarray
         ``(N, 2)`` positions a CNN centroid is expected at: the projected
         position plus the offset plane, or the projected position alone when the
@@ -2682,7 +2682,7 @@ def centroid_with_catalog_model(
     config=None,
 ):
     """
-    Centroid stars, using the modelled-position plane for those outside the CNN class.
+    Centroid stars, using the modeled-position plane for those outside the CNN class.
 
     Parameters
     ----------
@@ -2788,7 +2788,7 @@ def centroid_with_catalog_model(
         expected = projected + plane.offsets(projected)
         coords = expected.copy()
         # A CNN result equal to its input is the network's unusable-cutout
-        # fallback, not a measurement: such a star is modelled like the rest.
+        # fallback, not a measurement: such a star is modeled like the rest.
         unmeasured = (measured == projected).all(axis=1)
         keeps_cnn = cnn_class & ~unmeasured
         coords[keeps_cnn] = measured[keeps_cnn]
@@ -2805,7 +2805,7 @@ def centroid_with_catalog_model(
 
 def _centroid_model_summary(result, g_cut):
     """
-    Summarise a frame's centroid policy and offset plane for the QA manifest.
+    Summarize a frame's centroid policy and offset plane for the QA manifest.
 
     Parameters
     ----------
@@ -2819,8 +2819,8 @@ def _centroid_model_summary(result, g_cut):
     dict or None
         None when the policy did not run. Otherwise the cut, the number of
         CNN-class stars, whether the no-plane fallback fired, and the plane's
-        star counts, rms, centre offset and slopes (None where there is no
-        plane). The slopes are the change in offset from the frame centre to
+        star counts, rms, center offset and slopes (None where there is no
+        plane). The slopes are the change in offset from the frame center to
         the right-hand (``slope_x``) and top (``slope_y``) edges, in pixels.
     """
     if not result.active:
@@ -2883,7 +2883,7 @@ def annulus_sigma_clip_stats(data, coords, r_in, r_out, input_mask=None, sigma=3
     The sigma clip is what rejects contaminating stars in the annulus. With
     the outliers removed, the mean is the unbiased estimate of the remaining
     sky level, while the median of a skewed, low-count sample sits below it
-    and, on integer-valued ADU data, is quantised to integer or half-integer
+    and, on integer-valued ADU data, is quantized to integer or half-integer
     levels. On a Bayer-masked channel only a quarter (red, blue) or half
     (green) of the annulus pixels are available, which makes both effects
     larger than on a full-resolution image.
@@ -3282,7 +3282,7 @@ def measure_photometry(
     then its inner annulus radius clamped out to at least the largest
     aperture radius -- the same overlap guard `_aperture_annulus_geometry`
     applies to the computed path, enforced rather than assumed, so the two
-    paths cannot drift into different overlap behaviour.
+    paths cannot drift into different overlap behavior.
 
     The noise model behind ``count_err``/``snr`` sums, in quadrature, the
     source Poisson noise and the per-pixel background scatter (the annulus
@@ -3682,7 +3682,7 @@ def estimate_center_from_header(metadata, profile):
     applies precession only. This is the single coercion point for every center
     path (`~bandaid.scripts.prepare_batch`,
     `~bandaid.scripts.check_frame_consistency` and `prepare_image`), so a bad pointing
-    surfaces as a labellable metadata error rather than a bare
+    surfaces as a labelable metadata error rather than a bare
     ``KeyError``/``TypeError``/``ValueError``.
     """
     try:
@@ -3991,7 +3991,7 @@ def prepare_image(
     )
 
     # Without a catalog the aligned coordinates are detections, not projected
-    # catalog positions, so there is no modelled position to apply.
+    # catalog positions, so there is no modeled position to apply.
     centroided = centroid_with_catalog_model(
         working_image,
         aligned_coords,
@@ -4516,7 +4516,7 @@ def l4_effective_egain(by_filter_data, egain):
     L4 sums channels whose gains may differ, so no single gain reproduces
     every star's Poisson variance: each star has its own effective gain, a
     count-weighted harmonic mean of the channel gains that depends on the
-    star's colour. The star-list schema stores one gain per list, so the
+    star's color. The star-list schema stores one gain per list, so the
     median across the frame's stars is written there. On Seestar S50 frames
     it sits within a few percent of every star's value, whereas the smallest
     channel gain would overstate the Poisson variance by a third or more.
