@@ -375,7 +375,7 @@ class TestBackendSelection:
         with pytest.raises(ImportError, match=r"bandaid\[jax\]"):
             Ballet(model_file=_random_weights_npz(tmp_path), backend="jax")
 
-    def test_env_var_is_honoured_under_auto(self, monkeypatch, mocker):
+    def test_env_var_is_honored_under_auto(self, monkeypatch, mocker):
         """The env override wins over "auto", and says so in the reason."""
         mocker.patch("bandaid.ballet._jax_available", return_value=True)
         # monkeypatch: env var, restored reliably on teardown.

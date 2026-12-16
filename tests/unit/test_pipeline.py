@@ -2585,9 +2585,9 @@ class TestProcessOneImage:
             frame = raw.copy()
             if replaced:
                 y, x = _REPLACED_PIXEL
-                neighbours = (frame[y - 2, x], frame[y + 2, x])
-                neighbours += (frame[y, x - 2], frame[y, x + 2])
-                frame[y, x] = sum(int(v) for v in neighbours) // 4
+                neighbors = (frame[y - 2, x], frame[y + 2, x])
+                neighbors += (frame[y, x - 2], frame[y, x + 2])
+                frame[y, x] = sum(int(v) for v in neighbors) // 4
             name = "replaced.fits" if replaced else "clean.fits"
             path = _write_seestar_fits(tmp_path / name, frame)
             return path, bayer_masks_rggb(frame.shape)

@@ -517,9 +517,9 @@ class TestFitOffsetPlane:
 
         plane = _fit_offset_plane(projected, measured, FRAME_SHAPE)
 
-        centre = _affine_offset(np.array([[150.0, 100.0]]))[0]
+        center = _affine_offset(np.array([[150.0, 100.0]]))[0]
         np.testing.assert_allclose(
-            [plane.coeffs_x[0], plane.coeffs_y[0]], centre, atol=0.05
+            [plane.coeffs_x[0], plane.coeffs_y[0]], center, atol=0.05
         )
         assert plane.n_used + plane.n_clipped == len(projected)
         # Radial rms of two independent axes with 0.05 px noise each.
@@ -589,9 +589,9 @@ class TestFitOffsetPlane:
 
         # Counting the failed rows would drag the fitted offset toward zero.
         assert plane.n_used + plane.n_clipped == len(projected) - len(failed)
-        centre = _affine_offset(np.array([[150.0, 100.0]]))[0]
+        center = _affine_offset(np.array([[150.0, 100.0]]))[0]
         np.testing.assert_allclose(
-            [plane.coeffs_x[0], plane.coeffs_y[0]], centre, atol=0.05
+            [plane.coeffs_x[0], plane.coeffs_y[0]], center, atol=0.05
         )
 
     def test_non_finite_rows_are_excluded(self):
@@ -808,7 +808,7 @@ class TestCentroidWithCatalogModel:
         )
         assert (result.method[cnn_class] == "cnn").all()
 
-    def test_a_class_star_the_cnn_could_not_measure_is_modelled(self, mocker):
+    def test_a_class_star_the_cnn_could_not_measure_is_modeled(self, mocker):
         """A class star whose CNN result is its input is output at the plane."""
         projected = _fit_stars(N_CATALOG)
         failed = 2

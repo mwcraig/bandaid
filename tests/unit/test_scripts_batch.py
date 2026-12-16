@@ -177,7 +177,7 @@ class TestProcessBatch:
             "processing 3/3: night2/b.fits",
         ]
 
-    def test_info_level_summarises_each_frame_and_the_batch(
+    def test_info_level_summarizes_each_frame_and_the_batch(
         self, mocker, caplog, by_filter
     ):
         """At INFO each frame gets an outcome line, with the batch bracketed."""
@@ -1418,14 +1418,14 @@ class TestProcessFrame:
         prep = _dummy_prep()
 
         by_path = process_frame(Path("night/a.fits"), prep, user_specific_metadata={})
-        labelled = process_frame(
+        labeled = process_frame(
             "a.fits", prep, user_specific_metadata={}, label=Path("p/q.fits")
         )
 
         assert by_path.file == str(Path("night/a.fits"))
         assert by_path.qa["file"] == str(Path("night/a.fits"))
-        assert labelled.file == str(Path("p/q.fits"))
-        assert labelled.qa["file"] == str(Path("p/q.fits"))
+        assert labeled.file == str(Path("p/q.fits"))
+        assert labeled.qa["file"] == str(Path("p/q.fits"))
 
     def test_label_names_the_frame_on_the_error_and_in_the_log(self, mocker, caplog):
         """A label, not the path, reaches the skipped error, the log and the steps."""

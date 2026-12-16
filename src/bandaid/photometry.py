@@ -2429,7 +2429,7 @@ def centroid_stars(calibrated_data, aligned_coords, cnn):
     return centroid.ballet_centroid(calibrated_data, aligned_coords, cnn)
 
 
-def _normalised_xy(xy, shape):
+def _normalized_xy(xy, shape):
     """
     Scale pixel coordinates so each runs from -1 to 1 across the frame.
 
@@ -2498,7 +2498,7 @@ class OffsetPlane:
         numpy.ndarray
             ``(N, 2)`` offsets to add to `xy`.
         """
-        nx, ny = _normalised_xy(np.asarray(xy, dtype=float), self.shape)
+        nx, ny = _normalized_xy(np.asarray(xy, dtype=float), self.shape)
         return np.column_stack(
             [
                 self.coeffs_x[0] + self.coeffs_x[1] * nx + self.coeffs_x[2] * ny,
@@ -2606,7 +2606,7 @@ def _fit_offset_plane(
     usable = np.isfinite(measured).all(axis=1) & (measured != projected).any(axis=1)
     if usable.sum() < min_fit_stars:
         return None
-    nx, ny = _normalised_xy(projected[usable], shape)
+    nx, ny = _normalized_xy(projected[usable], shape)
     delta = (measured[usable] - projected[usable]).T
     _, resid = _fit_plane_models(nx, ny, delta)
     clipped = sigma_clip(
