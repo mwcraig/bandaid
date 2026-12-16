@@ -68,7 +68,7 @@ Too few stars in the output:
 Stars missing near the frame edge: lower `edge_margin_px` (see
 [configuration](../reference/configuration.md) for what the default protects).
 
-Noisy or biased background, or neighbours leaking into the aperture:
+Noisy or biased background, or neighbors leaking into the aperture:
 
 - `apertures.radii` sets the aperture in units of FWHM.
 - `apertures.gap` and `apertures.annulus_width` place the background annulus
@@ -84,6 +84,6 @@ Too many or too few `centroid_drift` flags: `drift.drift_tolerance_fwhm` and
 `drift.drift_cap_pix` set the thresholds. The flag never removes rows; see
 [output files](../reference/outputs.md).
 
-Centroid policy (CNN versus modelled positions, `centroid.model_faint_positions`):
+Centroid policy (CNN versus modeled positions, `centroid.model_faint_positions`):
 see [star positions](../explanation/star_positions.md) and the `centroid` rows
 of the [configuration reference](../reference/configuration.md).

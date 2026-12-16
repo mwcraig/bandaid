@@ -13,7 +13,7 @@ detecting sources in the image. The reasons:
 - **Faint stars are measured consistently.** A star near the detection limit
     does not appear and vanish from frame to frame; it is always measured, and
     its signal-to-noise says how good the measurement is. Positions for faint
-    stars are modelled rather than centroided
+    stars are modeled rather than centroided
     ([how star positions are chosen](star_positions.md)).
 - **Comparable star lists.** The list comes from the catalog, not the frame, so
     runs on different nights or telescopes cover the same stars and can be
