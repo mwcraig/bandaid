@@ -85,7 +85,7 @@ class TestExpandFramePaths:
         assert result == [str(frame.resolve())]
 
     def test_compressed_fits_extension_accepted(self, tmp_path):
-        """A compressed ``.fits.gz`` frame is recognised as a FITS frame."""
+        """A compressed ``.fits.gz`` frame is recognized as a FITS frame."""
         frame = tmp_path / "a.fits.gz"
         frame.write_bytes(b"")
 

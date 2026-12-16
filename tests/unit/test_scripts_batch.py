@@ -205,7 +205,7 @@ class TestProcessBatch:
         assert messages[-1] == "finished: 1 of 2 frames photometered"
 
     def test_unexpected_error_still_gets_an_outcome_line(self, mocker, caplog):
-        """In robust mode an unexpected error is summarised like any other frame."""
+        """In robust mode an unexpected error is summarized like any other frame."""
         mocker.patch(
             "bandaid.scripts.process_one_image", side_effect=RuntimeError("boom")
         )

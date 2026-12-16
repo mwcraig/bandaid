@@ -87,7 +87,7 @@ def _static_pixel_frames(n_frames):
 
     Each frame has its own textured sky, noisy enough that every other pixel's
     ``S4 - 4c`` scatters across frames by far more than the static threshold.
-    `_STATIC_PIXEL` holds the neighbour mean rounded and then nudged by -2..+2
+    `_STATIC_PIXEL` holds the neighbor mean rounded and then nudged by -2..+2
     ADU, frame to frame, so its ``S4 - 4c`` varies only within about +-8: its
     robust scatter stays well inside the threshold although it is not always an
     exact replacement.
@@ -240,7 +240,7 @@ class TestEstimateCenterFromHeader:
         The coercion is the single choke point every center path funnels through
         (``prepare_batch`` and ``check_frame_consistency``), so translating the
         failure here keeps the recoverable/fatal error semantics and per-frame
-        labelling consistent (#58/#78) instead of leaking a bare
+        labeling consistent (#58/#78) instead of leaking a bare
         ``KeyError``/``TypeError``/``ValueError``.
         """
         with pytest.raises(FrameMetadataError, match="pointing"):
@@ -1223,7 +1223,7 @@ class TestPrepareBatch:
 
         ``estimate_center_from_header`` knows the pointing is bad but not which file
         it came from; ``prepare_batch`` attaches the prep file before re-raising,
-        matching the ``metadata_from_header``/``obs_time`` labelling right above
+        matching the ``metadata_from_header``/``obs_time`` labeling right above
         the call so the failure is actionable.
         """
         metadata = _batch_metadata()
@@ -2435,7 +2435,7 @@ class TestCheckFrameConsistency:
         The ``None`` case is caught by the explicit guard above; the residual is
         a pointing that resolves to a non-numeric value, which surfaces from
         ``estimate_center_from_header``. That call sits outside the
-        ``metadata_from_header`` try/except, so its error must be labelled with
+        ``metadata_from_header`` try/except, so its error must be labeled with
         the frame path here to stay consistent with the other rejections.
         """
         header = _consistency_header(RA="garbage")

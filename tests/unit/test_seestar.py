@@ -1255,7 +1255,7 @@ def test_core_replaced_flagger_reads_the_ceiling_from_the_metadata():
     _assert_flags(flags_for(STAR_PEAK + SKY), {ch: [False] for ch in CHANNELS})
 
 
-# A ceiling below SATURATED_ADU that a planted neighbour reaches.
+# A ceiling below SATURATED_ADU that a planted neighbor reaches.
 LOW_CEILING = 30000
 
 
@@ -1266,7 +1266,7 @@ def test_core_replaced_prepare_reads_the_ceiling_from_the_metadata(ceiling, kept
     """
     The flagger's static map masks saturation at the batch's own ceiling.
 
-    A diagonal neighbour of a constant-residual pixel sits at `LOW_CEILING` in
+    A diagonal neighbor of a constant-residual pixel sits at `LOW_CEILING` in
     every frame: saturated under a ceiling that low, ordinary under the S50's.
     """
     x, y = STATIC_PIXELS["large_offset"]

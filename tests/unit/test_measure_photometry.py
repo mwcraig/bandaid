@@ -783,7 +783,7 @@ def test_annulus_background_is_the_sigma_clipped_mean(bayer_masks_rggb):
     On an integer-valued, skewed annulus sample the median sits on an integer
     level below the mean, so the two estimators disagree by a measurable amount.
     The sigma clip is what rejects contaminants; after it, the mean is the
-    unbiased estimate of the remaining sky level and is not quantised to the
+    unbiased estimate of the remaining sky level and is not quantized to the
     ADU grid the way the median is.
     """
     rng = np.random.default_rng(SEED)
@@ -812,7 +812,7 @@ def test_annulus_background_still_rejects_a_neighbor_in_the_annulus():
     A bright star inside the annulus is clipped out before the mean is taken.
 
     The mean is more sensitive than the median to anything the clip lets
-    through, so this pins that the clip still removes a neighbour's core and
+    through, so this pins that the clip still removes a neighbor's core and
     wings well enough that the background stays within a small fraction of the
     sky sigma of the true level.
     """
@@ -823,7 +823,7 @@ def test_annulus_background_still_rejects_a_neighbor_in_the_annulus():
     coords = np.array([[40.0, 40.0]])
     r_in, r_out = 8.0, 12.0
 
-    # Neighbour sitting in the middle of the annulus, 200 sigma above sky.
+    # Neighbor sitting in the middle of the annulus, 200 sigma above sky.
     yy, xx = np.mgrid[: shape[0], : shape[1]]
     neighbor = 400.0 * np.exp(-(((xx - 50.0) ** 2 + (yy - 40.0) ** 2) / (2 * 1.2**2)))
     image += neighbor
@@ -831,7 +831,7 @@ def test_annulus_background_still_rejects_a_neighbor_in_the_annulus():
     bkg, _ = annulus_sigma_clip_stats(image, coords, r_in, r_out)
 
     n_annulus = np.pi * (r_out**2 - r_in**2)
-    # Allow the clip's residual (the neighbour's sub-sigma wings) plus the
+    # Allow the clip's residual (the neighbor's sub-sigma wings) plus the
     # statistical scatter of the mean over the annulus.
     assert bkg[0] == pytest.approx(
         sky, abs=0.3 * sky_sigma + 3 * sky_sigma / np.sqrt(n_annulus)

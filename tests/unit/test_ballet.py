@@ -163,7 +163,7 @@ def test_golden_centroids_real_weights(synthetic_cutouts):
 
 
 class TestNumpyBalletOffline:
-    """Offline behaviour with random-init weights (no network, no jax)."""
+    """Offline behavior with random-init weights (no network, no jax)."""
 
     def test_centroid_shape_dtype_and_flip(self, tmp_path):
         """Output is (N, 2) float32 and is ``_forward`` with columns flipped."""

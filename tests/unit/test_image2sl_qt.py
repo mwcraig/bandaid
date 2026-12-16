@@ -50,7 +50,7 @@ def _assert_valid_positions(mask, positions):
 # read by Siril/ASTAP): the CFA color of stored pixel (x, y) is given by
 # ``pattern[(y + YBAYROFF + roworder_flip) % 2][(x + XBAYROFF) % 2]``,
 # so YBAYROFF is a ROW offset (same top/bottom-row swap as a bottom-up
-# roworder -- the two compose, cancelling when both apply) and XBAYROFF is a
+# roworder -- the two compose, canceling when both apply) and XBAYROFF is a
 # COLUMN offset (within-row swap). Effective patterns pinned below:
 #   - top-down,  x=0, y=0 -> "RGGB"
 #   - bottom-up, x=0, y=0 -> "GBRG" (row swap)

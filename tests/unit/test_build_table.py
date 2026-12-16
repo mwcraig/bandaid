@@ -718,7 +718,7 @@ class TestCalculateL4Quantities:
 
 
 class TestL4EffectiveEgain:
-    """``l4_effective_egain`` summarises the L4 channel's gain in one number."""
+    """``l4_effective_egain`` summarizes the L4 channel's gain in one number."""
 
     @staticmethod
     def _rgb(tr, tg, tb) -> dict:

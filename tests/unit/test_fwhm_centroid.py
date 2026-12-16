@@ -231,10 +231,10 @@ class TestFwhmFromCoords:
         """
         Last-bit perturbations of the stacked PSF leave the FWHM unchanged.
 
-        The fit minimises a shallow sum of squares over a 50x50 stack that sits
+        The fit minimizes a shallow sum of squares over a 50x50 stack that sits
         on a high floor, so a fitter that stops at the first tiny decrease lands
         wherever rounding noise put it. The stack is shaped like a real one:
-        elliptical, peak-normalised, floor at ~0.4 of the peak, 1 % noise.
+        elliptical, peak-normalized, floor at ~0.4 of the peak, 1 % noise.
         """
         x, y = np.indices((50, 50))
         stack = psf.gaussian(
@@ -459,7 +459,7 @@ def _affine_offset(xy):
     -------
     numpy.ndarray
         ``(N, 2)`` offsets in pixels: a constant plus a term linear in each
-        frame-normalised coordinate.
+        frame-normalized coordinate.
     """
     height, width = FRAME_SHAPE
     nx = (xy[:, 0] - width / 2) / (width / 2)
@@ -511,7 +511,7 @@ class TestFitOffsetPlane:
         assert np.abs(plane.offsets(grid) - _affine_offset(grid)).max() < max_error
 
     def test_reports_the_fit_diagnostics(self):
-        """Centre offset, rms and star counts describe the fit."""
+        """Center offset, rms and star counts describe the fit."""
         projected = _fit_stars(40)
         measured = _noisy_measurements(projected)
 
