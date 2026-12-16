@@ -106,7 +106,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     (#149).
 - `CentroidConfig` (on `PhotometryConfig.centroid`) holds the settings of the
     measured-versus-modeled centroid policy, on by default through
-    `model_faint_positions`. See `docs/measured_vs_modelled_positions.md` (#131, #106, #147).
+    `model_faint_positions`. See `docs/explanation/star_positions.md` (#131, #106, #147).
 - The eloy table gets a per-row `centroid_method` column (`cnn`, `plane` or
     `fallback_cnn`) and the QA manifest gains `g_cut`, `n_cnn_class` and the
     `plane_*` columns (#131, #147).
