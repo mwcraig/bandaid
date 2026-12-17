@@ -113,7 +113,10 @@ file, or an `obs_time` with an offset other than UTC, is skipped with
 ## `header_match` and detection
 
 A `HeaderMatchRule` matches when `keyword` is present in the header and its value
-equals `pattern` after stripping whitespace and casefolding. A profile matches
+equals `pattern` after stripping whitespace and casefolding. Its optional
+`requires` list adds keyword/value comparisons that must all match the same
+header. The bundled `Seestar50Pro` rule uses `CREATOR == "ZWO Seestar S50 Pro"`
+and requires `WIDECAM == "0"`. A profile matches
 when any of its rules match. `detect_instrument(header)` considers every
 bundled or registered profile with a non-empty `header_match` and returns the one
 that matches; zero or several matches raise `InstrumentDetectionError`, naming the

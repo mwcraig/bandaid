@@ -206,9 +206,8 @@ def _rule_identity(rule):
 
     Notes
     -----
-    Two rules that agree on this pair are a conflict when they belong to
-    differently-named profiles: they match exactly the same header values for
-    an `astropy.io.fits.Header` input, whose ``.get`` is itself
+    The primary identifier is reserved for one profile, independent of any
+    additional conditions. An `astropy.io.fits.Header` lookup is
     case-insensitive on the keyword. This normalisation is *not* the one
     :meth:`~bandaid.config.HeaderMatchRule.matches` applies for a plain
     `collections.abc.Mapping` input, though -- ``matches`` does no keyword-case
@@ -310,9 +309,7 @@ def register_instrument(profile, *, replace=False):
       inherited the same way, so the header time keeps being read as before.
     - **Rule conflict.** A new profile whose ``header_match`` shares an exact
       ``(keyword, value)`` pair with a *differently-named* existing profile is
-      rejected: `detect_instrument` cannot tell the two apart on a header that
-      satisfies that rule, so the ambiguity is caught here instead of on some
-      later frame.
+      rejected. This keeps primary identifiers unique across profiles.
     """
     existing_names = set(available_instruments())
     if profile.name in existing_names and not replace:
@@ -340,7 +337,7 @@ def register_instrument(profile, *, replace=False):
                         f"{new_rules[identity].pattern!r} conflicts with "
                         f"already-registered instrument {other_name!r}'s rule "
                         f"{other_rule.keyword}=={other_rule.pattern!r} -- "
-                        "detect_instrument could never tell them apart"
+                        "primary identifiers must be unique"
                     )
                     raise ValueError(msg)
 
@@ -403,9 +400,10 @@ def detect_instrument(header):
 
     matched = sorted({profile.name for profile in matched_profiles})
     seen = {
-        rule.keyword: header.get(rule.keyword)
+        comparison.keyword: header.get(comparison.keyword)
         for profile in candidates
         for rule in profile.header_match
+        for comparison in (rule, *rule.requires)
     }
     candidate_names = ", ".join(sorted({profile.name for profile in candidates}))
     available = ", ".join(available_instruments())

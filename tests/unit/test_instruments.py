@@ -199,7 +199,7 @@ class TestAvailableInstruments:
         dropping a bundled ``meta_json_files/<name>/profile.json`` is a
         deliberate, reviewed change to this list rather than a silent one.
         """
-        assert set(available_instruments()) == {"Seestar50"}
+        assert set(available_instruments()) == {"Seestar50", "Seestar50Pro"}
 
     def test_bundled_profiles_have_pairwise_disjoint_header_match_rules(self):
         """
@@ -208,12 +208,8 @@ class TestAvailableInstruments:
         ``register_instrument``'s rule-conflict check only runs inside
         ``register_instrument`` itself; the bundled profiles under
         ``meta_json_files/`` are loaded directly and never pass through it.
-        Today there is only one bundled profile, so this cannot
-        yet fail -- but it pins the invariant that check exists to protect,
-        so a future ``meta_json_files/<Name>/profile.json`` shipped with a
-        ``header_match`` rule copy-pasted from another bundled profile (or
-        genuinely overlapping one) fails CI instead of making
-        ``detect_instrument`` ambiguous for every user of both telescopes.
+        This test catches a bundled ``header_match`` rule copied from another
+        profile before it makes ``detect_instrument`` ambiguous.
         """
         seen = {}
         for name in sorted(instruments._bundled_names()):  # noqa: SLF001
@@ -426,6 +422,19 @@ class TestDetectInstrument:
         """A header carrying the Seestar50 INSTRUME value resolves to it."""
         profile = detect_instrument({"INSTRUME": "Seestar S50"})
         assert profile.name == "Seestar50"
+
+    def test_s50_pro_creator_matches_without_instrume(self):
+        """The S50 Pro telephoto headers identify their model with CREATOR."""
+        profile = detect_instrument(
+            {"CREATOR": "ZWO Seestar S50 Pro", "WIDECAM": 0, "GAIN": 200}
+        )
+        assert profile.name == "Seestar50Pro"
+
+    @pytest.mark.parametrize("camera", [{"WIDECAM": 1}, {}], ids=["wide", "missing"])
+    def test_s50_pro_requires_telephoto_flag(self, camera):
+        """A missing or nonzero WIDECAM flag prevents S50 Pro detection."""
+        with pytest.raises(InstrumentDetectionError, match="WIDECAM"):
+            detect_instrument({"CREATOR": "ZWO Seestar S50 Pro", **camera})
 
     def test_real_telescop_serial_does_not_block_detection(self):
         """

@@ -272,9 +272,9 @@ class CentroidConfig(BaseModel, frozen=True, protected_namespaces=()):
         return self
 
 
-class HeaderMatchRule(BaseModel, frozen=True):
+class HeaderValueMatch(BaseModel, frozen=True):
     """
-    One FITS-header keyword/value rule used to auto-detect an instrument.
+    One FITS-header keyword/value comparison.
 
     A rule matches a header when ``keyword`` is present and its value, after
     stripping surrounding whitespace and casefolding, equals ``pattern``
@@ -322,6 +322,40 @@ class HeaderMatchRule(BaseModel, frozen=True):
         if value is None:
             return False
         return str(value).strip().casefold() == self.pattern.strip().casefold()
+
+
+class HeaderMatchRule(HeaderValueMatch):
+    """
+    One instrument identifier with optional required header values.
+
+    The primary keyword and every comparison in ``requires`` must match.
+
+    Attributes
+    ----------
+    requires : tuple of HeaderValueMatch
+        Additional keyword/value comparisons. Empty for an identifier that
+        matches by its primary keyword alone.
+    """
+
+    requires: tuple[HeaderValueMatch, ...] = ()
+
+    def matches(self, header):
+        """
+        Check the primary identifier and every required header value.
+
+        Parameters
+        ----------
+        header : astropy.io.fits.Header or collections.abc.Mapping
+            The FITS header or header-like mapping to check.
+
+        Returns
+        -------
+        bool
+            Whether the primary identifier and all required values match.
+        """
+        return super().matches(header) and all(
+            condition.matches(header) for condition in self.requires
+        )
 
 
 class InstrumentProfile(BaseModel, frozen=True):
@@ -442,9 +476,8 @@ class InstrumentProfile(BaseModel, frozen=True):
         *any* rule matches (OR). Empty by default -- **including on the bare
         class default** -- because device identity must be opt-in: a user's
         custom profile that happens to share the Seestar tuning defaults must
-        not accidentally claim to *be* a Seestar. Only the bundled Seestar50
-        profile (``meta_json_files/Seestar50/profile.json``) carries a rule
-        (``INSTRUME == "Seestar S50"``).
+        not accidentally claim to *be* a Seestar. The bundled Seestar50 profile
+        uses ``INSTRUME == "Seestar S50"``.
     star_flaggers : tuple of str
         Names of the star flaggers to run on every frame, each registered with
         :func:`~bandaid.instruments.register_star_flagger`. A star flagger is
