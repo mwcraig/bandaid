@@ -1,7 +1,7 @@
 # How star positions are chosen
 
 bandaid measures each star at one position: *measured* (the Ballet centroiding
-CNN refines the projected Gaia position) for bright stars, or *modelled* (the
+CNN refines the projected Gaia position) for bright stars, or *modeled* (the
 projected Gaia position plus a smooth per-frame correction fitted to the bright
 stars) for the rest.
 
@@ -45,10 +45,10 @@ The policy is on by default; its settings are the fields of
 
 `G_cut` is computed once per batch, from the catalog alone: the Gaia G of the
 30th (`cnn_class_size`) brightest target inside a circle with the frame's area
-(radius `sqrt(width * height / pi)` pixels) centred on the batch center, the
+(radius `sqrt(width * height / pi)` pixels) centered on the batch center, the
 header pointing of the frame the batch is prepared from. Because it does not
 depend on the frame, a star's class is the same on every frame;
-per-frame ranking would flip borderline stars between measured and modelled and
+per-frame ranking would flip borderline stars between measured and modeled and
 step their flux. If the circle holds fewer than `cnn_class_size` targets the cut
 is infinite, every star is CNN-class, and a warning is logged.
 
@@ -73,7 +73,7 @@ dropped because of it. The manifest counts flagged stars (`n_centroid_drift`).
 
 ## Seeing the choice in the output
 
-- `centroid_method`: `cnn` (measured), `plane` (modelled), `fallback_cnn`
+- `centroid_method`: `cnn` (measured), `plane` (modeled), `fallback_cnn`
     (measured because the frame had no plane). It is never written to a `.star`
     file (the schema is fixed); it is a column of the in-memory tables only, the
     ones `photometer_frames(..., output_dir=None)` returns.

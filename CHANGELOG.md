@@ -102,15 +102,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CentroidConfig.max_plane_rms_pix`: a frame whose offset plane
     fits its own CNN-centroided stars with a larger rms is skipped with the new
     `CentroidPlaneError` (manifest status `skipped: CentroidPlaneError`, with
-    `plane_rms` filled) instead of being photometered at poorly modelled positions
+    `plane_rms` filled) instead of being photometered at poorly modeled positions
     (#149).
 - `CentroidConfig` (on `PhotometryConfig.centroid`) holds the settings of the
-    measured-versus-modelled centroid policy, on by default through
-    `model_faint_positions`. See `docs/measured_vs_modelled_positions.md` (#131, #106, #147).
+    measured-versus-modeled centroid policy, on by default through
+    `model_faint_positions`. See `docs/explanation/star_positions.md` (#131, #106, #147).
 - The eloy table gets a per-row `centroid_method` column (`cnn`, `plane` or
     `fallback_cnn`) and the QA manifest gains `g_cut`, `n_cnn_class` and the
     `plane_*` columns (#131, #147).
-- A documentation page on measured versus modelled star positions, including the
+- A documentation page on measured versus modeled star positions, including the
     low-SNR bias curve of the CNN centroid (#130, #147).
 - `InstrumentProfile.wcs_pointing_tolerance` (degrees, default none): the largest
     separation allowed between a solved frame center and its header pointing,
@@ -146,7 +146,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `docs/configuration.md`.
 - An instrument-profile registry (`bandaid.instruments`) unifies a telescope's
     detection tuning with its per-frame FITS-header dialect. `InstrumentProfile`
-    carries both (a `header_map` plus the tuning knobs) and serialises to/from a
+    carries both (a `header_map` plus the tuning knobs) and serializes to/from a
     file (`InstrumentProfile.from_file`/`to_file`); `load_instrument`,
     `register_instrument`, and `available_instruments` resolve profiles by name.
     The bundled Seestar50 dialect moved from `meta_json_files/Seestar50/basic.json`
@@ -164,7 +164,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     marginal effect a future drift gate would have). Whether the flag should
     gate output will be decided from these counts on real nights.
 - `InstrumentProfile.contamination_seeing_margin` (default 1.25): the
-    once-per-batch bright-neighbour contamination flag is evaluated at
+    once-per-batch bright-neighbor contamination flag is evaluated at
     `first-frame FWHM x margin`, so pairs that would become contaminated as
     seeing softens during the night are dropped up front (#64).
 - The instrument `header_map` understands `xbayroff`, and `YBAYROFF`/`XBAYROFF`
@@ -231,9 +231,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `build_photometry_table` needs `filter_name=` when the frame's `egain` is a
     per-channel mapping.
 - The per-star background is the sigma-clipped mean of the annulus instead of
-    the sigma-clipped median. The clip already rejects neighbouring stars; after
+    the sigma-clipped median. The clip already rejects neighboring stars; after
     it the mean is the unbiased sky estimate, and unlike the median it is not
-    quantised to the integer ADU grid, which matters on a Bayer-masked channel
+    quantized to the integer ADU grid, which matters on a Bayer-masked channel
     where only a quarter or half of the annulus pixels are available. Every
     `bkgd_count`, `total_bkg`, flux and `sky` value shifts by a fraction of an
     ADU per pixel.
@@ -486,11 +486,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - `peak_count` is now the target's own peak: measured on the star's Bayer
         channel (mask applied), in a ~2 x FWHM box anchored at the measured
         centroid, instead of an unmasked fixed 25x25 box at the catalog-aligned
-        position that let bright neighbours masquerade as the target and made
+        position that let bright neighbors masquerade as the target and made
         the TR/TG/TB peaks bit-identical (#54). A failed (non-finite) centroid
         now yields NaN outputs for that row instead of raising.
-    - The bright-neighbour contamination model uses the largest configured
-        aperture radius instead of a hard-coded 1 x FWHM, and normalises the
+    - The bright-neighbor contamination model uses the largest configured
+        aperture radius instead of a hard-coded 1 x FWHM, and normalizes the
         tolerance by the aperture-enclosed target flux, so
         `contamination_tolerance` bounds contamination relative to the flux
         actually measured (#53). Equal-magnitude threshold moves from ~2.18 to

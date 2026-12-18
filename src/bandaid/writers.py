@@ -3,7 +3,7 @@ Pluggable per-frame output writers: how a photometered frame is recorded to disk
 
 `process_batch` measures each frame into a ``{filter: astropy.table.Table}``
 result and then hands it to a *frame writer* to record. The bundled writer
-(:func:`write_starlist_set`) reproduces the historical behaviour -- one
+(:func:`write_starlist_set`) reproduces the historical behavior -- one
 ``StarListSet`` JSON document per frame -- but the write step is no longer
 hard-wired: this module is the registry over frame writers. A caller passes a
 writer callable directly (``write_frame=`` on `process_batch` /

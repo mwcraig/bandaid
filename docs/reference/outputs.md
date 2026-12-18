@@ -47,15 +47,15 @@ which can be older than the commit checked out.
 
 Per-star fields (`staritems` rows):
 
-| Field        | Meaning                                                                                                                                              |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `x`, `y`     | Centroid in pixels: a CNN centroid or a modelled position (see [How star positions are chosen](../explanation/star_positions.md)).                   |
-| `ra`, `dec`  | Catalog position in degrees, as given in the target list (not the measured centroid).                                                                |
-| `tot_count`  | Background-subtracted counts in the aperture.                                                                                                        |
-| `count_err`  | Uncertainty on `tot_count` from the noise model.                                                                                                     |
-| `bkgd_count` | Background counts per pixel: the sigma-clipped mean of the annulus.                                                                                  |
-| `peak_count` | Peak pixel value in the star's own channel within a box about 2 FWHM on a side centred on the centroid; for `L4`, the maximum of the three channels. |
-| `fwhm`       | Null: bandaid does not measure a per-star FWHM. The frame's value is the list's `fwhm`.                                                              |
+| Field        | Meaning                                                                                                                                               |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `x`, `y`     | Centroid in pixels: a CNN centroid or a modeled position (see [How star positions are chosen](../explanation/star_positions.md)).                     |
+| `ra`, `dec`  | Catalog position in degrees, as given in the target list (not the measured centroid).                                                                 |
+| `tot_count`  | Background-subtracted counts in the aperture.                                                                                                         |
+| `count_err`  | Uncertainty on `tot_count` from the noise model.                                                                                                      |
+| `bkgd_count` | Background counts per pixel: the sigma-clipped mean of the annulus.                                                                                   |
+| `peak_count` | Peak pixel value in the star's own channel within a box about 2 FWHM on a side centered on the centroid; for `L4`, the maximum of the three channels. |
+| `fwhm`       | Null: bandaid does not measure a per-star FWHM. The frame's value is the list's `fwhm`.                                                               |
 
 A star has a row only when `tot_count` and `count_err` are finite and positive,
 its `peak_count` is finite and non-negative, its centroid is in bounds, its SNR
@@ -79,32 +79,32 @@ bundled one.
 ### Seestar core-replaced stars
 
 The Seestar S50's hot-pixel correction sometimes overwrites a bright star's
-brightest pixel with the mean of its four same-colour neighbours 2 px away,
+brightest pixel with the mean of its four same-color neighbors 2 px away,
 costing the star about 0.3 mag in that channel on that frame. The
 bundled `Seestar50` profile flags such a star (`core_replaced`), and the star is
 absent from every filter's list in that frame's `.star` file, not only from the
 channel that was hit. A star is flagged when
 
 - a pixel within 1.5 px of its centroid, and not in the outer 2 px of the frame,
-    equals `floor` of the mean of its four axis neighbours at ±2 px exactly, on
+    equals `floor` of the mean of its four axis neighbors at ±2 px exactly, on
     the camera's raw integers, or is on the batch's static list (below); and
 - in that pixel's channel the star's `peak_count` is at least 2000 ADU above its
     sky and below the profile's `largest_usable_adu_value` (50000 ADU for the
     Seestar S50; a saturated core is flat and would match by chance).
 
 Some units replace a fixed list of pixels in every frame, with a value that
-differs from the neighbour mean by a fixed amount for each pixel (a constant on
+differs from the neighbor mean by a fixed amount for each pixel (a constant on
 some units, a fraction of the sky on others). Whichever of the first 20 files of
 a batch load and belong to the batch (one that cannot be read, is from another
 instrument, or has a shape other than the batch's is skipped, not replaced by a
 later file) are scanned for pixels whose difference from the
-neighbour mean is constant across those frames: its robust scatter (1.4826 ×
+neighbor mean is constant across those frames: its robust scatter (1.4826 ×
 the median absolute deviation), as read or after scaling each pixel's frame to
 the batch's median sky of that pixel's Bayer phase, whichever is smaller, is at
 most 5 ADU or 0.25 % of the sky, whichever is larger. How large the difference
 is does not matter. Pixels next to a pixel at or above
 `largest_usable_adu_value` in at least half of those frames (a saturated star
-that stays put) are left out. The same scan with diagonal neighbours, which the
+that stays put) are left out. The same scan with diagonal neighbors, which the
 camera never uses, counts chance matches: if it finds more than 10 pixels, or
 more than 1 % of the static list, whichever is larger, the batch is too dark or
 flat for the test and the static list is switched off with a WARNING. Otherwise
@@ -121,7 +121,7 @@ A caller that photometers frames as they arrive can have bandaid build the
 static list one frame at a time instead, without holding 20 frames (see
 [API reference](api.md#running-a-batch)). The list then comes from the first 20
 frames that reach the flagger, not the first 20 files: a file skipped before
-photometry does not count. Each pixel's difference from the neighbour mean is
+photometry does not count. Each pixel's difference from the neighbor mean is
 compared with its value in the first of those frames, and the pixel is on the
 list if at most a quarter of the frames (5 of 20, 3 of 15) differ from it by
 more than 7.5 ADU or 0.375 % of the sky, whichever is larger (taking the smaller
@@ -132,7 +132,7 @@ is left out. The list is built at the 20th frame; the frames before it are
 flagged without it until the caller rewrites them. If the batch ends with 15 to
 19 frames, finishing the batch builds the list from them; with fewer than 15
 there is no list, and a WARNING says so (the desktop run's line stays INFO). The
-same diagonal-neighbour check applies. The list can differ from the desktop's
+same diagonal-neighbor check applies. The list can differ from the desktop's
 by up to about 3 %: on six real batches it had 2544 pixels where the desktop's
 has 2551, 2534 where 2531, 3087 where 3087, 3550 where 3647 and 8661 where
 8660, and the batch whose desktop list is switched off was switched off here
@@ -141,7 +141,7 @@ too.
 A first frame several times darker than the frames after it can make this list
 switch itself off. A unit that leaves no pedestal in its data, with a first
 frame of 100 ADU sky, is affected, in simulation, from a fivefold rise in sky over the first frame: chance pixels
-then pass the sky-scaled test in both the axis and the diagonal-neighbour
+then pass the sky-scaled test in both the axis and the diagonal-neighbor
 counts, the diagonal check fails, and the whole list is discarded with the
 WARNING. No star is flagged wrongly; the stars the list would have caught keep
 the flags they had. A first frame of 25 ADU sky fails in the same
@@ -203,7 +203,7 @@ survived; check `dropped_filters`.
 
 `--forced-targets` rows are not checked against the Gaia magnitude and
 contamination model, since a nova or supernova has no Gaia magnitude. The bypass
-runs both ways: a forced target is never dropped for a neighbour, and a bright
+runs both ways: a forced target is never dropped for a neighbor, and a bright
 forced target near a Gaia comparison star does not flag that star. Every other
 cut applies: a forced target too faint or too near an edge is absent from that
 frame's output. Forced rows carry no name in the `.star` file and are identified

@@ -28,7 +28,7 @@ $ pip install git+https://github.com/mwcraig/bandaid
 
 Seestar headers do not record who you are or how high your site is, and the
 `.star` format needs both, so put your AAVSO observer code and your site
-elevation in metres in a small JSON file, say `site.json`:
+elevation in meters in a small JSON file, say `site.json`:
 
 ```json
 {"observer": "ABCD", "site_elev": 300.0}

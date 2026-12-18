@@ -169,13 +169,13 @@ _CLOSE_SKY = np.array([[10.0, 0.0], [10.0 + 0.5 / 3600.0, 0.0]])
 
 class TestNeighborContaminationFrontEnds:
     """
-    Behaviour shared by the pixel and sky neighbor-contamination front ends.
+    Behavior shared by the pixel and sky neighbor-contamination front ends.
 
     ``neighbor_contamination_flag`` (pixel coords, ``fwhm`` in pixels) and
     ``neighbor_contamination_flag_sky`` (ra/dec, ``fwhm_arcsec``) implement the
     same contamination rule at different front ends; both take the FWHM
     positionally as the third argument. These parametrized tests pin the
-    behaviour the two front ends must share (issue #61, PR #70 review).
+    behavior the two front ends must share (issue #61, PR #70 review).
     """
 
     @pytest.mark.parametrize(

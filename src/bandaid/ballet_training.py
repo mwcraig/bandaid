@@ -77,7 +77,7 @@ class Moffat2D(_EloyMoffat2D):
         """
         Evaluate a Moffat on a frame x frame grid, matching ``moffat2D_model``'s
         coordinate convention exactly: ``self.x, self.y = np.indices(...)`` makes the
-        first centre arg the *row* index and the second the *column* -- so ``cx`` here is
+        first center arg the *row* index and the second the *column* -- so ``cx`` here is
         the row coordinate, like ``x0`` in ``moffat2D_model``. (Getting this backwards
         swaps the label vs the image for bayer samples relative to the plain path.)
         """
@@ -120,7 +120,7 @@ class Moffat2D(_EloyMoffat2D):
             bayer samples (inject ``bandaid.bayer_balance_image``). Required if
             ``bayer_frac`` > 0 -- approximating it defeats the purpose.
         channel_color_max : float, optional
-            Max per-channel colour deviation (R up / B down by this fraction) of the
+            Max per-channel color deviation (R up / B down by this fraction) of the
             single gain applied to star+sky together. ~0.3 spans the measured real
             spread; neutral (no residual) is always included.
         gen_pad : int, optional
@@ -150,8 +150,8 @@ class Moffat2D(_EloyMoffat2D):
         regimes rather than one fixed pedestal.
 
         Bayer augmentation (``bayer_frac`` > 0): a fraction of samples reproduce the
-        residual 2-px checkerboard a one-shot-colour sensor leaves after balancing,
-        matching production. Per sample one per-CFA-channel gain (a colour latent: R up /
+        residual 2-px checkerboard a one-shot-color sensor leaves after balancing,
+        matching production. Per sample one per-CFA-channel gain (a color latent: R up /
         B down, neutral included) multiplies the *whole* clean frame (Moffat + sky)
         together -- i.e. star and sky share the channel response, exactly the model the
         production/eval path uses; the residual then arises from `balance_fn`'s
@@ -161,7 +161,7 @@ class Moffat2D(_EloyMoffat2D):
         dominated by the star. The CFA corner phase is randomized per sample for
         invariance to the actual pattern. The neutral case (gains ~ 1, no residual) is
         included so white stars / clean data are not hurt. (The measured background
-        imbalance on real frames is transient *sky colour*, not a fixed gain, so the gain
+        imbalance on real frames is transient *sky color*, not a fixed gain, so the gain
         amplitude is sampled, never hardcoded.)
         """
         if bayer_frac > 0 and balance_fn is None:
@@ -196,12 +196,12 @@ class Moffat2D(_EloyMoffat2D):
         if bayer_frac > 0:
             do_bayer = np.random.random(N) < bayer_frac
             # one per-channel gain (R, G, B) per sample applied to star+sky together;
-            # colour latent shifts R up / B down, G ~ 1; neutral (c~0) included.
+            # color latent shifts R up / B down, G ~ 1; neutral (c~0) included.
             c = np.random.uniform(-1, 1, N) * channel_color_max
             g_g = 1.0 + np.random.uniform(-0.05, 0.05, N)
             chan = np.clip(np.stack([1 + c, g_g, 1 - c], axis=1), 0.3, None)  # (N, 3)
             phase = np.random.randint(0, 2, size=(N, 2))  # CFA corner phase per sample
-            base_cidx = np.array([[0, 1], [1, 2]])  # RGGB colour index: R G / G B
+            base_cidx = np.array([[0, 1], [1, 2]])  # RGGB color index: R G / G B
         else:
             do_bayer = np.zeros(N, dtype=bool)
 

@@ -5,7 +5,7 @@ The configuration object groups the user-settable photometry knobs (aperture
 geometry, source-selection magnitude limits, centroid-drift cuts, and the
 per-telescope detection/PSF settings) into one immutable, validated bundle. These
 tests pin two things: the defaults reproduce the legacy module-level constants
-exactly (so swapping the constants for the config changes no behaviour), and the
+exactly (so swapping the constants for the config changes no behavior), and the
 validators reject the values that would silently break the pipeline.
 """
 
@@ -220,7 +220,7 @@ class TestImmutability:
         assert egain == {"TR": 0.046, "TG": 0.075, "TB": 0.075}
 
     def test_per_channel_egain_round_trips_through_json(self):
-        """A frozen per-channel ``egain`` still serialises to plain JSON and back."""
+        """A frozen per-channel ``egain`` still serializes to plain JSON and back."""
         egain = {"TR": 0.046, "TG": 0.075, "TB": 0.075}
         cfg = make_profile(header_map={**make_profile().header_map, "egain": egain})
 

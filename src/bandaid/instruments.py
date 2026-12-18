@@ -12,7 +12,7 @@ editing code.
 The metadata layer that resolves a profile's ``header_map`` against a frame's
 FITS header lives in :func:`~bandaid.photometry.metadata_from_header`; the
 observer-identity layer (site/observer overrides applied last) is the separate
-``user_specific_metadata`` dict threaded through the batch and is not modelled
+``user_specific_metadata`` dict threaded through the batch and is not modeled
 here.
 
 A profile can also name *star flaggers* (``star_flaggers``): instrument-specific
@@ -192,12 +192,12 @@ def load_instrument(name):
 
 def _rule_identity(rule):
     """
-    Return a rule's normalised identity for conflict comparison.
+    Return a rule's normalized identity for conflict comparison.
 
     Parameters
     ----------
     rule : HeaderMatchRule
-        The rule to normalise.
+        The rule to normalize.
 
     Returns
     -------
@@ -209,7 +209,7 @@ def _rule_identity(rule):
     Two rules that agree on this pair are a conflict when they belong to
     differently-named profiles: they match exactly the same header values for
     an `astropy.io.fits.Header` input, whose ``.get`` is itself
-    case-insensitive on the keyword. This normalisation is *not* the one
+    case-insensitive on the keyword. This normalization is *not* the one
     :meth:`~bandaid.config.HeaderMatchRule.matches` applies for a plain
     `collections.abc.Mapping` input, though -- ``matches`` does no keyword-case
     folding of its own there, so a mapping whose keys are not uppercase FITS
@@ -300,7 +300,7 @@ def register_instrument(profile, *, replace=False):
       shape -- e.g. ``InstrumentProfile(name='Seestar50', thresh=9.9,
       photometry_faint_mag_limit=15.0, max_plane_rms_pix=1.0)`` -- keeps that
       name auto-detectable. An explicitly supplied
-      ``header_match``, including ``()``, is honoured as given.
+      ``header_match``, including ``()``, is honored as given.
       ``star_flaggers`` is inherited the same way, so the replacement keeps
       running the replaced profile's instrument flags unless it sets
       ``star_flaggers`` itself (``()`` to run none).

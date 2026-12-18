@@ -69,7 +69,7 @@ def _quiet_hf_xet():
     that line. ``setdefault`` so a user who set ``HF_HUB_DISABLE_XET`` (or who
     wants xet) is never overridden; setting ``HF_TOKEN`` is the fully-correct fix
     -- it both keeps xet acceleration and silences the warning. Best-effort
-    because the exact behaviour depends on the installed ``hf_xet`` version.
+    because the exact behavior depends on the installed ``hf_xet`` version.
     """
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
@@ -184,7 +184,7 @@ def _resolve_backend(backend):
     Parameters
     ----------
     backend : str
-        One of ``"auto"``, ``"jax"`` or ``"numpy"``. ``"auto"`` honours the
+        One of ``"auto"``, ``"jax"`` or ``"numpy"``. ``"auto"`` honors the
         ``BANDAID_BALLET_BACKEND`` environment variable, then falls back to
         whichever backend is installed. An explicit ``"jax"``/``"numpy"``
         outranks the environment variable.
@@ -239,7 +239,7 @@ def _chunked_centroid(chunk_fn, x):
     Apply a per-chunk forward pass over a batch of cutouts.
 
     Shared by both backends so the empty-batch, dtype and chunk-boundary
-    behaviour is identical no matter which engine is underneath. The
+    behavior is identical no matter which engine is underneath. The
     ``np.asarray`` is also what pulls a jax device array back to the host for
     the downstream ``cutout.to_original_position``.
 
@@ -284,7 +284,7 @@ class Ballet:
             are downloaded from HuggingFace (cached after the first call).
         backend : str, optional
             ``"auto"`` (default), ``"jax"`` or ``"numpy"``. See
-            `_resolve_backend`: ``"auto"`` honours ``BANDAID_BALLET_BACKEND``
+            `_resolve_backend`: ``"auto"`` honors ``BANDAID_BALLET_BACKEND``
             and then falls back to numpy, while ``"jax"`` is strict and raises
             rather than silently degrading.
         """

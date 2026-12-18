@@ -200,7 +200,7 @@ from bandaid import InstrumentProfile, StarFlagger, register_star_flagger
 
 
 def flag(inputs, state):
-    # Stars centred on a known bad column, x = 812.
+    # Stars centered on a known bad column, x = 812.
     on_bad_column = np.abs(inputs.centroids[:, 0] - 812) < 2
     return {"TR": on_bad_column}
 

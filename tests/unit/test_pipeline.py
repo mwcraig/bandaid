@@ -87,7 +87,7 @@ from bandaid.writers import write_starlist_set
 
 def _prepare_without_model(file, radecs, cnn, **kwargs):  # noqa: ANN003
     """
-    Call `prepare_image` with the measured-versus-modelled policy switched off.
+    Call `prepare_image` with the measured-versus-modeled policy switched off.
 
     The edge-margin tests care about which catalog stars are kept, not about
     how the survivors are centroided, so they need not supply Gaia G.
@@ -993,7 +993,7 @@ class TestPrepareImage:
         assert img.centroid_model["plane_n_used"] == 0
 
     def test_centroid_model_summary_reports_the_fitted_plane(self):
-        """The summary gives the plane's counts, rms, centre offset and slopes."""
+        """The summary gives the plane's counts, rms, center offset and slopes."""
         plane = photometry.OffsetPlane(
             coeffs_x=np.array([0.3, 0.1, -0.05]),
             coeffs_y=np.array([-0.2, 0.04, 0.08]),
@@ -1395,7 +1395,7 @@ class TestDetectStars:
     """
     `_detect_stars` is a drop-in for eloy's `stars_detection`, only faster.
 
-    The algorithm (global threshold, square-kernel binary opening, labelling,
+    The algorithm (global threshold, square-kernel binary opening, labeling,
     brightest-first ordering) is unchanged; these tests pin the pieces that must
     stay bit-identical to what the plate solve and FWHM fit were tuned on.
     """
@@ -1922,7 +1922,7 @@ class TestCalibrationSequence:
         ``calibration_sequence`` is one of the per-frame entry points: when
         ``profile`` is None, ``metadata_from_header`` detects
         the instrument and can raise ``InstrumentDetectionError``, itself a
-        `FrameMetadataError`. It is labelled with the file here, the same as
+        `FrameMetadataError`. It is labeled with the file here, the same as
         the metadata errors `metadata_from_header` raises directly, so it
         stays inside the ``FrameError`` family a per-frame skip loop already
         handles. A frame with an empty header is handed in directly, so the
@@ -2274,7 +2274,7 @@ class TestProcessOneImage:
         Every table's meta carries the solved plate scale and solve offset.
 
         ``qa_record_ok`` only sees the tables, so ``process_one_image`` stamps
-        the solved scale (arcsec/px) and the solved-centre-to-header-centre
+        the solved scale (arcsec/px) and the solved-center-to-header-center
         separation (deg) on each one.
         """
         path, masks = l4_frame
@@ -2572,7 +2572,7 @@ class TestProcessOneImage:
             stars on a 500 ADU sky, written as BITPIX 16 so it reads back as the
             camera's integers. With ``replaced`` True the pixel
             `_REPLACED_PIXEL` holds ``floor`` of the mean of its four axis
-            neighbours at +-2 px, the way the camera's hot-pixel correction
+            neighbors at +-2 px, the way the camera's hot-pixel correction
             leaves it.
         """
         _stub_wcs_and_centroid(mocker)
@@ -2585,9 +2585,9 @@ class TestProcessOneImage:
             frame = raw.copy()
             if replaced:
                 y, x = _REPLACED_PIXEL
-                neighbours = (frame[y - 2, x], frame[y + 2, x])
-                neighbours += (frame[y, x - 2], frame[y, x + 2])
-                frame[y, x] = sum(int(v) for v in neighbours) // 4
+                neighbors = (frame[y - 2, x], frame[y + 2, x])
+                neighbors += (frame[y, x - 2], frame[y, x + 2])
+                frame[y, x] = sum(int(v) for v in neighbors) // 4
             name = "replaced.fits" if replaced else "clean.fits"
             path = _write_seestar_fits(tmp_path / name, frame)
             return path, bayer_masks_rggb(frame.shape)

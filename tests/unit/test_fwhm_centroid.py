@@ -231,10 +231,10 @@ class TestFwhmFromCoords:
         """
         Last-bit perturbations of the stacked PSF leave the FWHM unchanged.
 
-        The fit minimises a shallow sum of squares over a 50x50 stack that sits
+        The fit minimizes a shallow sum of squares over a 50x50 stack that sits
         on a high floor, so a fitter that stops at the first tiny decrease lands
         wherever rounding noise put it. The stack is shaped like a real one:
-        elliptical, peak-normalised, floor at ~0.4 of the peak, 1 % noise.
+        elliptical, peak-normalized, floor at ~0.4 of the peak, 1 % noise.
         """
         x, y = np.indices((50, 50))
         stack = psf.gaussian(
@@ -459,7 +459,7 @@ def _affine_offset(xy):
     -------
     numpy.ndarray
         ``(N, 2)`` offsets in pixels: a constant plus a term linear in each
-        frame-normalised coordinate.
+        frame-normalized coordinate.
     """
     height, width = FRAME_SHAPE
     nx = (xy[:, 0] - width / 2) / (width / 2)
@@ -511,15 +511,15 @@ class TestFitOffsetPlane:
         assert np.abs(plane.offsets(grid) - _affine_offset(grid)).max() < max_error
 
     def test_reports_the_fit_diagnostics(self):
-        """Centre offset, rms and star counts describe the fit."""
+        """Center offset, rms and star counts describe the fit."""
         projected = _fit_stars(40)
         measured = _noisy_measurements(projected)
 
         plane = _fit_offset_plane(projected, measured, FRAME_SHAPE)
 
-        centre = _affine_offset(np.array([[150.0, 100.0]]))[0]
+        center = _affine_offset(np.array([[150.0, 100.0]]))[0]
         np.testing.assert_allclose(
-            [plane.coeffs_x[0], plane.coeffs_y[0]], centre, atol=0.05
+            [plane.coeffs_x[0], plane.coeffs_y[0]], center, atol=0.05
         )
         assert plane.n_used + plane.n_clipped == len(projected)
         # Radial rms of two independent axes with 0.05 px noise each.
@@ -589,9 +589,9 @@ class TestFitOffsetPlane:
 
         # Counting the failed rows would drag the fitted offset toward zero.
         assert plane.n_used + plane.n_clipped == len(projected) - len(failed)
-        centre = _affine_offset(np.array([[150.0, 100.0]]))[0]
+        center = _affine_offset(np.array([[150.0, 100.0]]))[0]
         np.testing.assert_allclose(
-            [plane.coeffs_x[0], plane.coeffs_y[0]], centre, atol=0.05
+            [plane.coeffs_x[0], plane.coeffs_y[0]], center, atol=0.05
         )
 
     def test_non_finite_rows_are_excluded(self):
@@ -808,7 +808,7 @@ class TestCentroidWithCatalogModel:
         )
         assert (result.method[cnn_class] == "cnn").all()
 
-    def test_a_class_star_the_cnn_could_not_measure_is_modelled(self, mocker):
+    def test_a_class_star_the_cnn_could_not_measure_is_modeled(self, mocker):
         """A class star whose CNN result is its input is output at the plane."""
         projected = _fit_stars(N_CATALOG)
         failed = 2
