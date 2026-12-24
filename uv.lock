@@ -299,7 +299,7 @@ requires-dist = [
     { name = "astropy" },
     { name = "astroquery" },
     { name = "click" },
-    { name = "eloy", git = "https://github.com/mwcraig/eloy?rev=a056c91a945772e0520a89695f8fcd16fda36870" },
+    { name = "eloy", git = "https://github.com/lgrcia/eloy?rev=2a5570f966818befc8a982e6efa91e0e07d49d66" },
     { name = "flax", marker = "extra == 'jax'" },
     { name = "flax", marker = "extra == 'train'" },
     { name = "huggingface-hub", specifier = ">=1.0" },
@@ -803,7 +803,7 @@ wheels = [
 [[package]]
 name = "eloy"
 version = "0.0.12b0"
-source = { git = "https://github.com/mwcraig/eloy?rev=a056c91a945772e0520a89695f8fcd16fda36870#a056c91a945772e0520a89695f8fcd16fda36870" }
+source = { git = "https://github.com/lgrcia/eloy?rev=2a5570f966818befc8a982e6efa91e0e07d49d66#2a5570f966818befc8a982e6efa91e0e07d49d66" }
 dependencies = [
     { name = "astropy" },
     { name = "numpy" },

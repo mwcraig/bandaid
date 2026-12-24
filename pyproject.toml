@@ -37,9 +37,9 @@ dependencies = [
     "click",
     "python-dateutil",
     "requests",
-    # Pin eloy to a specific commit on mwcraig's fork until the fix is merged in
-    "eloy @ git+https://github.com/mwcraig/eloy@a056c91a945772e0520a89695f8fcd16fda36870",
-    # "eloy @ git+https://github.com/lgrcia/eloy@0b53f23f90b12b33ef21473cbb1a785a819aaeeb",
+    # Pin eloy to the commit on its main branch that merged the ballet centroid
+    # location fix; no eloy release contains that fix yet.
+    "eloy @ git+https://github.com/lgrcia/eloy@2a5570f966818befc8a982e6efa91e0e07d49d66",
     "huggingface_hub>=1.0",
     # The released photutils; 3.1 is the first release with the compiled
     # sigma-clipped ApertureStats, 3.1.1 the first on emscripten-forge for the
